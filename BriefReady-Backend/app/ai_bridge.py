@@ -135,6 +135,61 @@ class AIBridge:
 
         return self._adapter.convert(text, domain, ext, gap, qs, dl, None)
 
+    def _run_reply_fast_sync(self, text: str) -> dict[str, Any]:
+        """Fast re-analysis for clarification replies: skips the separate analyze_gaps
+        LLM call by deriving gaps directly from extract_requirements output."""
+        if not self._adapter or not self._model_loaded:
+            raise AIPipelineError("AI models are not loaded.", code="ai_unavailable", status_code=503)
+        if not self.settings.groq_api_key:
+            raise AIPipelineError("AI provider credentials are not configured.", code="ai_unavailable", status_code=503)
+
+        domain = self._adapter.detect_domain(text)
+        self._adapter._patch_quote_validation()
+        from requirement_extraction import extract_requirements  # type: ignore[import-not-found]
+        from question_generation import generate_questions  # type: ignore[import-not-found]
+
+        hint = None if domain["domain"] == "unknown" else domain["domain"]
+        ext = self._adapter._with_retry("extract", lambda: extract_requirements(text, detected_domain=hint))
+
+        # Build lightweight gap structure directly from extraction output (saves 1 full LLM call)
+        high_gaps = [
+            {
+                "topic": m.get("topic", ""),
+                "reason": m.get("reason", ""),
+                "category": "business",
+                "resolution_owner": "client",
+                "related_requirement": "",
+            }
+            for m in ext.get("missing_information", [])
+            if m.get("topic")
+        ]
+        clarifications = [
+            {
+                "original_statement": r.get("evidence_quote", ""),
+                "reason": f"'{r.get('requirement', '')}' needs clarification.",
+            }
+            for r in ext.get("requirements", [])
+            if r.get("status") == "unclear" and r.get("evidence_quote")
+        ]
+        gap = {
+            "high_priority_gaps": high_gaps,
+            "medium_priority_gaps": [],
+            "low_priority_gaps": [],
+            "clarification_needed": clarifications,
+            "overall_assessment": "Derived from updated requirements.",
+        }
+
+        qs = None
+        if high_gaps or clarifications:
+            try:
+                qs = self._adapter._with_retry(
+                    "questions", lambda: generate_questions(text, ext, gap, detected_domain=hint)
+                )
+            except self._adapter.AdapterError:
+                qs = None
+
+        return self._adapter.convert(text, domain, ext, gap, qs, dl=None, br=None)
+
     async def analyze_initial(self, cleaned_request: str) -> ProjectAnalysisResponse:
         """Run initial project analysis via contract_adapter."""
         return await self._execute_pipeline(cleaned_request, clarification_offset=None, history=None)
@@ -166,6 +221,7 @@ class AIBridge:
             combined_text,
             clarification_offset=clarification_offset,
             history=history,
+            use_fast_reply=True,
         )
 
     async def _execute_pipeline(
@@ -174,6 +230,7 @@ class AIBridge:
         *,
         clarification_offset: int | None,
         history: list[dict[str, Any]] | None,
+        use_fast_reply: bool = False,
     ) -> ProjectAnalysisResponse:
         if not self.is_ready:
             raise AIPipelineError(
@@ -184,9 +241,14 @@ class AIBridge:
 
         started = time.monotonic()
         try:
+            runner = (
+                self._run_reply_fast_sync
+                if (use_fast_reply and hasattr(self._adapter, "_patch_quote_validation"))
+                else self._run_adapter_sync
+            )
             async with self._semaphore:
                 raw_result = await asyncio.wait_for(
-                    asyncio.to_thread(self._run_adapter_sync, text),
+                    asyncio.to_thread(runner, text),
                     timeout=self.settings.ai_timeout_seconds,
                 )
         except asyncio.TimeoutError as exc:
