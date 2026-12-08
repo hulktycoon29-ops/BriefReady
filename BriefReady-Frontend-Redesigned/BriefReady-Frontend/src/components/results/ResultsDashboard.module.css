@@ -1,0 +1,23 @@
+
+.page{min-height:100vh;display:flex;flex-direction:column;background:transparent}
+.main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:2.7rem 1.5rem 5rem;display:flex;flex-direction:column;gap:2.1rem}
+.topHeader{display:flex;flex-direction:column;gap:1.2rem}
+.titleRow{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.titleGroup{display:flex;flex-direction:column;gap:.6rem}
+.backLink{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:650;color:#a5b4fc;width:fit-content;transition:color .15s}
+.backLink:hover{color:#fff}
+.pageTitle{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.08;letter-spacing:-.045em;color:#f8fafc}
+.domainBadge{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .95rem;background:rgba(99,102,241,.13);border:1px solid rgba(129,140,248,.28);color:#dbeafe;border-radius:999px;font-size:.8rem;font-weight:650}
+.domainIcon{color:#a5b4fc}
+.requestCard{background:linear-gradient(135deg,rgba(19,30,53,.92),rgba(13,21,39,.9));border:1px solid rgba(148,163,184,.18);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.18);padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:.65rem}
+.requestHeader{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.requestLabel{display:inline-flex;align-items:center;gap:.45rem;font-size:.73rem;font-weight:750;text-transform:uppercase;letter-spacing:.08em;color:#a5b4fc}
+.requestBadge{font-size:.72rem;font-weight:600;color:#aab7d0;background:rgba(148,163,184,.1);padding:.2rem .6rem;border-radius:999px}
+.requestText{font-size:1rem;line-height:1.7;color:#e2e8f0;font-weight:500;overflow-wrap:anywhere}
+.updateBanner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1.1rem;border-radius:13px;background:rgba(99,102,241,.12);color:#f8fafc;border:1px solid rgba(129,140,248,.3)}
+.updateBannerContent{display:flex;align-items:center;gap:.75rem}.updateBannerIcon{color:#a5b4fc;flex-shrink:0}
+.updateBannerTitle{font-size:.93rem;font-weight:750;color:#f8fafc}.updateBannerDetail{font-size:.82rem;color:#c1cbe0}
+.dismissBtn{display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;color:#aab7d0;cursor:pointer;padding:.25rem;border-radius:6px}.dismissBtn:hover{color:#fff;background:rgba(148,163,184,.12)}
+.workspaceGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.25rem;align-items:start}
+@media(max-width:920px){.workspaceGrid{grid-template-columns:1fr}}
+@media(max-width:640px){.main{padding:1.8rem 1rem 3rem;gap:1.5rem}.requestCard{padding:1.05rem}.titleRow{align-items:flex-start}}

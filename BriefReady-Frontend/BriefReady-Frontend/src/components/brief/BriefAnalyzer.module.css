@@ -1,0 +1,32 @@
+
+.card{width:100%;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(19,30,53,.92),rgba(13,21,39,.94));border:1px solid rgba(148,163,184,.2);border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.05);padding:clamp(1.2rem,3vw,2rem);display:flex;flex-direction:column;gap:1.35rem;animation:cardIn .65s .1s ease both}
+.card:before{content:"";position:absolute;inset:0 18% auto;height:1px;background:linear-gradient(90deg,transparent,#818cf8,#06b6d4,transparent);opacity:.8}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.labelRow{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.label{font-size:.94rem;font-weight:700;color:#e2e8f0}
+.clearButton{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:650;color:#a5b4fc;background:transparent;border:0;cursor:pointer;padding:.3rem .5rem;border-radius:7px}
+.clearButton:hover:not(:disabled){color:#fff;background:rgba(99,102,241,.14)}
+.clearButton:disabled{opacity:.5;cursor:not-allowed}
+.textareaGroup{display:flex;flex-direction:column;gap:.65rem}
+.textarea{width:100%;min-height:220px;padding:1.1rem 1.2rem;font-size:.95rem;line-height:1.7;color:#f1f5f9;background:rgba(5,10,22,.72);border:1px solid rgba(148,163,184,.23);border-radius:15px;resize:vertical;transition:border-color .2s,box-shadow .2s,background .2s}
+.textarea::placeholder{color:#71809c}
+.textarea:focus{outline:none;background:rgba(7,13,28,.95);border-color:#818cf8;box-shadow:0 0 0 3px rgba(99,102,241,.15),0 0 28px rgba(99,102,241,.1)}
+.textareaError{border-color:#f97316}
+.textareaError:focus{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.15)}
+.metaRow{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.hintText,.charCounter{font-size:.78rem;color:#8190aa}
+.charCounter{font-variant-numeric:tabular-nums}.charCounterReady{color:#a5b4fc;font-weight:650}
+.errorBox{display:flex;align-items:center;gap:.5rem;padding:.8rem .9rem;font-size:.86rem;font-weight:500;color:#fdba74;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.3);border-radius:12px}
+.statusBox{display:flex;align-items:flex-start;gap:.65rem;padding:.9rem 1rem;font-size:.87rem;line-height:1.5;color:#c7d2fe;background:rgba(99,102,241,.1);border:1px solid rgba(129,140,248,.3);border-radius:12px}
+.statusIcon{color:#a5b4fc;flex-shrink:0;margin-top:.12rem}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;border-top:1px solid rgba(148,163,184,.14)}
+.footerNote{font-size:.79rem;color:#8190aa}
+.spinner{animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:640px){.card{padding:1.15rem;border-radius:18px}.footer{flex-direction:column;align-items:stretch}.analyzeBtn{width:100%}.textarea{min-height:190px}}
+
+.analysisLoading{display:flex;align-items:center;gap:.9rem;padding:.95rem 1rem;border:1px solid rgba(129,140,248,.28);border-radius:13px;background:linear-gradient(100deg,rgba(59,130,246,.1),rgba(139,92,246,.1));position:relative;overflow:hidden}
+.loadingOrb{width:12px;height:12px;flex:0 0 12px;border-radius:50%;background:#a5b4fc;box-shadow:0 0 0 5px rgba(129,140,248,.12),0 0 22px #818cf8;animation:orbPulse 1.4s ease-in-out infinite}
+.loadingCopy{display:flex;flex-direction:column;gap:.12rem;min-width:0}.loadingCopy strong{font-size:.86rem;color:#e0e7ff}.loadingCopy span{font-size:.78rem;color:#aab7d0}
+.loadingTrack{width:100px;height:4px;flex:0 0 100px;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden}.loadingTrack span{display:block;width:40%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#3b82f6,#a855f7,#06b6d4);animation:loadingSweep 1.2s ease-in-out infinite}
+@keyframes orbPulse{50%{transform:scale(.78);opacity:.7}}@keyframes loadingSweep{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+@media(max-width:640px){.analysisLoading{align-items:flex-start}.loadingTrack{width:58px;flex-basis:58px;margin-top:.45rem}.loadingCopy span{max-width:36ch}}

@@ -1,0 +1,35 @@
+
+.section{display:flex;flex-direction:column;gap:1.25rem}
+.card{background:linear-gradient(145deg,rgba(19,30,53,.94),rgba(13,21,39,.96));border:1px solid rgba(148,163,184,.18);border-radius:20px;box-shadow:0 16px 42px rgba(0,0,0,.22);padding:1.4rem;display:flex;flex-direction:column;gap:1.15rem}
+.header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:1rem;border-bottom:1px solid rgba(148,163,184,.15)}
+.titleGroup{display:flex;flex-direction:column;gap:.25rem}.title{font-size:1.55rem;font-weight:800;letter-spacing:-.035em;color:#f8fafc}.subtitle{font-size:.88rem;color:#91a0bb}
+.headerActions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.roundPill{font-size:.74rem;font-weight:750;color:#dbeafe;background:rgba(99,102,241,.16);border:1px solid rgba(129,140,248,.25);padding:.35rem .75rem;border-radius:999px}
+.questionsList{display:flex;flex-direction:column;gap:.9rem}
+.questionCard{background:rgba(5,10,22,.5);border:1px solid rgba(148,163,184,.16);border-radius:14px;padding:1.1rem;display:flex;flex-direction:column;gap:.75rem;transition:border-color .2s,box-shadow .2s}
+.questionCard:focus-within{border-color:rgba(129,140,248,.55);box-shadow:0 0 0 3px rgba(99,102,241,.08)}
+.questionTop{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.questionMeta{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.priorityBadge{font-size:.68rem;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:#ddd6fe;background:rgba(139,92,246,.18);border:1px solid rgba(167,139,250,.2);padding:.22rem .55rem;border-radius:999px}
+.resolvesTag{font-size:.75rem;font-weight:600;color:#91a0bb}
+.copyOneBtn{display:inline-flex;align-items:center;gap:.32rem;font-size:.75rem;font-weight:650;color:#a5b4fc;background:rgba(99,102,241,.08);border:1px solid rgba(129,140,248,.2);border-radius:7px;padding:.3rem .58rem;cursor:pointer}
+.copyOneBtn:hover{background:rgba(99,102,241,.17)}
+.questionLabel{font-size:.96rem;font-weight:750;color:#edf2fb}
+.answerTextarea{width:100%;min-height:78px;padding:.72rem .9rem;font-size:.88rem;line-height:1.55;color:#eaf0fa;background:rgba(15,23,42,.78);border:1px solid rgba(148,163,184,.23);border-radius:11px;resize:vertical}
+.answerTextarea::placeholder{color:#71809c}.answerTextarea:focus{outline:none;border-color:#818cf8;box-shadow:0 0 0 3px rgba(99,102,241,.14)}
+.errorBox{display:flex;align-items:center;gap:.5rem;padding:.75rem .9rem;font-size:.86rem;font-weight:550;color:#fdba74;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.28);border-radius:11px}
+.submitFooter{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.6rem;border-top:1px solid rgba(148,163,184,.14);flex-wrap:wrap}
+.submitHint{font-size:.8rem;color:#91a0bb}
+.allResolved{display:flex;align-items:center;gap:.75rem;padding:1.05rem;border-radius:12px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);color:#86efac;font-size:.9rem;font-weight:650}
+.historyHeader{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.historyTitleGroup{display:flex;align-items:center;gap:.5rem}.historyTitle{font-size:1.3rem;font-weight:800;color:#f1f5f9}.historyCount{font-size:.75rem;color:#91a0bb}
+.historyEmpty{padding:1rem;border-radius:11px;background:rgba(5,10,22,.4);border:1px dashed rgba(148,163,184,.22);font-size:.85rem;color:#91a0bb}
+.historyList{display:flex;flex-direction:column;gap:.8rem}
+.historyItem{padding:1rem;border-radius:12px;background:rgba(5,10,22,.45);border:1px solid rgba(148,163,184,.14);display:flex;flex-direction:column;gap:.5rem}
+.historyTop{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.historyMeta{display:flex;align-items:center;gap:.5rem}.historyRound{font-size:.68rem;font-weight:750;text-transform:uppercase;letter-spacing:.04em;color:#ddd6fe;background:rgba(99,102,241,.16);padding:.2rem .5rem;border-radius:999px}.historyTime{font-size:.75rem;color:#8190aa}
+.historyQuestion{font-size:.87rem;font-weight:750;color:#e2e8f0}
+.historyAnswer{font-size:.9rem;line-height:1.55;color:#b8c5dc;background:rgba(15,23,42,.65);border:1px solid rgba(148,163,184,.13);padding:.7rem .85rem;border-radius:9px}
+.editActions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.spinner{animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:640px){.card{padding:1.05rem}.submitFooter{flex-direction:column;align-items:stretch}}

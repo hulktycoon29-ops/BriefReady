@@ -1,0 +1,77 @@
+.wrapper {
+  position: relative;
+  z-index: 0;
+  height: 220vh;
+  width: 100%;
+  margin-top: 3rem;
+}
+
+.scrollHint {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.scrollLabel {
+  position: relative;
+  max-width: 14ch;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.scrollLabel::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  width: 1px;
+  height: 52px;
+  background: linear-gradient(to bottom, transparent, var(--color-accent));
+}
+
+.stickyStage {
+  position: sticky;
+  top: 0;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 85vh;
+  padding: 4rem 1.25rem;
+  transform-style: preserve-3d;
+  perspective: 220px;
+}
+
+.perspectiveText {
+  position: relative;
+  width: 100%;
+  max-width: 56rem;
+  text-align: center;
+  font-family: var(--font-dm-sans), var(--font-geist-sans), sans-serif;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, #f8fafc 15%, #8b8dff 60%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.fadeOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 45%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, #080d1a);
+}

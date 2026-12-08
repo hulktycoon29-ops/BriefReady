@@ -1,0 +1,3001 @@
+{
+  "web-vague": {
+    "requestText": "Build a modern website quickly.",
+    "domain": "Web Development",
+    "subdomain": null,
+    "domainConfidence": 0.63,
+    "requirements": [
+      {
+        "id": "r1",
+        "item": "Build a modern website quickly.",
+        "status": "unclear",
+        "quote": "modern website quickly",
+        "quoteStart": 8,
+        "quoteEnd": 30,
+        "quoteVerified": true
+      },
+      {
+        "id": "r2",
+        "item": "Project budget",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r3",
+        "item": "Detailed timeline or deadline",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r4",
+        "item": "Specific website features and functionality",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r5",
+        "item": "Target audience and purpose",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r6",
+        "item": "Content provision",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r7",
+        "item": "Hosting and domain details",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r8",
+        "item": "Mobile responsiveness",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      }
+    ],
+    "brief": {
+      "project": "The client wants a modern website built quickly.",
+      "fields": [
+        {
+          "label": "Project type",
+          "value": "Web Development"
+        },
+        {
+          "label": "Build a modern website quickly.",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Project budget",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Detailed timeline or deadline",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Specific website features and functionality",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Target audience and purpose",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Content provision",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Hosting and domain details",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Mobile responsiveness",
+          "value": "To be confirmed"
+        }
+      ]
+    },
+    "deliverables": [],
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What is your expected budget range for this website project?",
+        "priority": 1,
+        "relatedTo": "r2"
+      },
+      {
+        "id": "q2",
+        "text": "When would you like the website to be launched or have a target completion date?",
+        "priority": 2,
+        "relatedTo": "r3"
+      },
+      {
+        "id": "q3",
+        "text": "What core features do you need on the website (e.g., contact form, blog, e‑commerce, booking system)?",
+        "priority": 3,
+        "relatedTo": "r4"
+      },
+      {
+        "id": "q4",
+        "text": "Can you describe the modern look you envision (e.g., clean, bold colors, minimalistic, animation) or share examples of websites you like?",
+        "priority": 4,
+        "relatedTo": null
+      },
+      {
+        "id": "q5",
+        "text": "Who is the primary audience for the website and what are its main goals?",
+        "priority": 5,
+        "relatedTo": "r5"
+      },
+      {
+        "id": "q6",
+        "text": "Will you provide the text, images, and other media for the site, or should I create or source them?",
+        "priority": 6,
+        "relatedTo": "r6"
+      },
+      {
+        "id": "q7",
+        "text": "Do you already have a domain name and hosting provider, or would you like assistance setting these up?",
+        "priority": 7,
+        "relatedTo": "r7"
+      },
+      {
+        "id": "q8",
+        "text": "Should the website be fully responsive and work well on mobile phones and tablets?",
+        "priority": 8,
+        "relatedTo": "r8"
+      }
+    ],
+    "suggestedDeliverables": [],
+    "projectStatus": "needs_clarification",
+    "counts": {
+      "confirmed": 0,
+      "unclear": 1,
+      "missing": 7
+    },
+    "warnings": [],
+    "meta": {
+      "model": "openai/gpt-oss-120b",
+      "fast": true,
+      "seconds": 13.5,
+      "steps": {
+        "extract": 3.4,
+        "gaps": 3.6,
+        "questions": 2.9
+      }
+    }
+  },
+  "web-store": {
+    "requestText": "I need an online store for my clothing brand. Customers should browse products and pay online. The design should be clean and modern. It must work on phones.",
+    "domain": "Web Development",
+    "subdomain": null,
+    "domainConfidence": 0.21,
+    "requirements": [
+      {
+        "id": "r1",
+        "item": "Online store for clothing brand",
+        "status": "confirmed",
+        "quote": "I need an online store for my clothing brand.",
+        "quoteStart": 0,
+        "quoteEnd": 45,
+        "quoteVerified": true
+      },
+      {
+        "id": "r2",
+        "item": "Customers should browse products",
+        "status": "confirmed",
+        "quote": "Customers should browse products and pay online.",
+        "quoteStart": 46,
+        "quoteEnd": 94,
+        "quoteVerified": true
+      },
+      {
+        "id": "r3",
+        "item": "Customers should pay online",
+        "status": "confirmed",
+        "quote": "Customers should browse products and pay online.",
+        "quoteStart": 46,
+        "quoteEnd": 94,
+        "quoteVerified": true
+      },
+      {
+        "id": "r4",
+        "item": "Mobile-friendly (must work on phones)",
+        "status": "confirmed",
+        "quote": "It must work on phones.",
+        "quoteStart": 134,
+        "quoteEnd": 157,
+        "quoteVerified": true
+      },
+      {
+        "id": "r5",
+        "item": "Clean and modern design",
+        "status": "unclear",
+        "quote": "clean and modern",
+        "quoteStart": 116,
+        "quoteEnd": 132,
+        "quoteVerified": true
+      },
+      {
+        "id": "r6",
+        "item": "Payment methods",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r7",
+        "item": "Shipping arrangements",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r8",
+        "item": "Project budget",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r9",
+        "item": "Timeline / launch date",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r10",
+        "item": "Hosting / domain",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      }
+    ],
+    "brief": {
+      "project": "Online store for clothing brand",
+      "fields": [
+        {
+          "label": "Project type",
+          "value": "Web Development"
+        },
+        {
+          "label": "Online store for clothing brand",
+          "value": "I need an online store for my clothing brand."
+        },
+        {
+          "label": "Customers should browse products",
+          "value": "Customers should browse products and pay online."
+        },
+        {
+          "label": "Customers should pay online",
+          "value": "Customers should browse products and pay online."
+        },
+        {
+          "label": "Mobile-friendly (must work on phones)",
+          "value": "It must work on phones."
+        },
+        {
+          "label": "Clean and modern design",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Payment methods",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Shipping arrangements",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Project budget",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Timeline / launch date",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Hosting / domain",
+          "value": "To be confirmed"
+        }
+      ]
+    },
+    "deliverables": [
+      {
+        "id": "d1",
+        "label": "Online store for clothing brand",
+        "status": "confirmed"
+      },
+      {
+        "id": "d2",
+        "label": "Customers should browse products",
+        "status": "confirmed"
+      },
+      {
+        "id": "d3",
+        "label": "Customers should pay online",
+        "status": "confirmed"
+      },
+      {
+        "id": "d4",
+        "label": "Mobile-friendly (must work on phones)",
+        "status": "confirmed"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Which payment methods would you like to offer customers (e.g., credit cards, PayPal, Apple Pay)?",
+        "priority": 1,
+        "relatedTo": "r6"
+      },
+      {
+        "id": "q2",
+        "text": "What shipping options do you want to provide (e.g., standard, express, free shipping) and which carriers would you like to use?",
+        "priority": 2,
+        "relatedTo": "r7"
+      },
+      {
+        "id": "q3",
+        "text": "What is your expected budget range for this online store project?",
+        "priority": 3,
+        "relatedTo": "r8"
+      },
+      {
+        "id": "q4",
+        "text": "When would you like the website to be launched or have a target completion date?",
+        "priority": 4,
+        "relatedTo": "r9"
+      },
+      {
+        "id": "q5",
+        "text": "Do you already have a domain name and hosting provider, or would you like us to recommend and set them up for you?",
+        "priority": 5,
+        "relatedTo": "r10"
+      },
+      {
+        "id": "q6",
+        "text": "Can you share examples or describe the visual style and branding you envision for the site (colors, fonts, look and feel)?",
+        "priority": 6,
+        "relatedTo": null
+      }
+    ],
+    "suggestedDeliverables": [],
+    "projectStatus": "needs_clarification",
+    "counts": {
+      "confirmed": 4,
+      "unclear": 1,
+      "missing": 5
+    },
+    "warnings": [],
+    "meta": {
+      "model": "openai/gpt-oss-120b",
+      "fast": true,
+      "seconds": 47.6,
+      "steps": {
+        "extract": 3.3,
+        "gaps": 20.4,
+        "questions": 23.9
+      }
+    }
+  },
+  "web-portfolio": {
+    "requestText": "I need a portfolio website for my photography with a gallery and a contact form. It should look elegant and load fast. Launch before March 15.",
+    "domain": "Web Development",
+    "subdomain": null,
+    "domainConfidence": 0.28,
+    "requirements": [
+      {
+        "id": "r1",
+        "item": "Portfolio website for photography",
+        "status": "confirmed",
+        "quote": "I need a portfolio website for my photography with a gallery and a contact form.",
+        "quoteStart": 0,
+        "quoteEnd": 80,
+        "quoteVerified": true
+      },
+      {
+        "id": "r2",
+        "item": "Gallery",
+        "status": "confirmed",
+        "quote": "I need a portfolio website for my photography with a gallery and a contact form.",
+        "quoteStart": 0,
+        "quoteEnd": 80,
+        "quoteVerified": true
+      },
+      {
+        "id": "r3",
+        "item": "Contact form",
+        "status": "confirmed",
+        "quote": "I need a portfolio website for my photography with a gallery and a contact form.",
+        "quoteStart": 0,
+        "quoteEnd": 80,
+        "quoteVerified": true
+      },
+      {
+        "id": "r4",
+        "item": "Launch before March 15",
+        "status": "confirmed",
+        "quote": "Launch before March 15.",
+        "quoteStart": 119,
+        "quoteEnd": 142,
+        "quoteVerified": true
+      },
+      {
+        "id": "r5",
+        "item": "Look elegant",
+        "status": "unclear",
+        "quote": "elegant",
+        "quoteStart": 96,
+        "quoteEnd": 103,
+        "quoteVerified": true
+      },
+      {
+        "id": "r6",
+        "item": "Load fast",
+        "status": "unclear",
+        "quote": "fast",
+        "quoteStart": 113,
+        "quoteEnd": 117,
+        "quoteVerified": true
+      },
+      {
+        "id": "r7",
+        "item": "Budget",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r8",
+        "item": "Hosting details",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r9",
+        "item": "Domain name",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r10",
+        "item": "Content provision",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r11",
+        "item": "Technology stack or CMS",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r12",
+        "item": "SEO requirements",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r13",
+        "item": "Maintenance and updates",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      }
+    ],
+    "brief": {
+      "project": "Portfolio website for photography",
+      "fields": [
+        {
+          "label": "Project type",
+          "value": "Web Development"
+        },
+        {
+          "label": "Portfolio website for photography",
+          "value": "I need a portfolio website for my photography with a gallery and a contact form."
+        },
+        {
+          "label": "Gallery",
+          "value": "I need a portfolio website for my photography with a gallery and a contact form."
+        },
+        {
+          "label": "Contact form",
+          "value": "I need a portfolio website for my photography with a gallery and a contact form."
+        },
+        {
+          "label": "Launch before March 15",
+          "value": "Launch before March 15."
+        },
+        {
+          "label": "Look elegant",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Load fast",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Budget",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Hosting details",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Domain name",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Content provision",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Technology stack or CMS",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "SEO requirements",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Maintenance and updates",
+          "value": "To be confirmed"
+        }
+      ]
+    },
+    "deliverables": [
+      {
+        "id": "d1",
+        "label": "Portfolio website for photography",
+        "status": "confirmed"
+      },
+      {
+        "id": "d2",
+        "label": "Gallery",
+        "status": "confirmed"
+      },
+      {
+        "id": "d3",
+        "label": "Contact form",
+        "status": "confirmed"
+      },
+      {
+        "id": "d4",
+        "label": "Launch before March 15",
+        "status": "confirmed"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What is your expected budget for this portfolio website project?",
+        "priority": 1,
+        "relatedTo": "r7"
+      },
+      {
+        "id": "q2",
+        "text": "Who will provide the photographs and any text content for the site, and will you need assistance with preparing them?",
+        "priority": 2,
+        "relatedTo": "r10"
+      },
+      {
+        "id": "q3",
+        "text": "Do you already have a domain name registered for the site, or would you like help choosing and registering one?",
+        "priority": 3,
+        "relatedTo": "r9"
+      },
+      {
+        "id": "q4",
+        "text": "Can you describe the visual style you envision for the site (e.g., color palette, typography, mood) or share examples of websites you find elegant?",
+        "priority": 4,
+        "relatedTo": null
+      },
+      {
+        "id": "q5",
+        "text": "Do you want the website optimized for search engines (SEO) to help people find your photography online?",
+        "priority": 5,
+        "relatedTo": "r12"
+      },
+      {
+        "id": "q6",
+        "text": "After launch, would you like ongoing support for updates and maintenance, and if so, what level of service are you expecting?",
+        "priority": 6,
+        "relatedTo": "r13"
+      }
+    ],
+    "suggestedDeliverables": [],
+    "projectStatus": "needs_clarification",
+    "counts": {
+      "confirmed": 4,
+      "unclear": 2,
+      "missing": 7
+    },
+    "warnings": [],
+    "meta": {
+      "model": "openai/gpt-oss-120b",
+      "fast": true,
+      "seconds": 49.0,
+      "steps": {
+        "extract": 11.8,
+        "gaps": 19.5,
+        "questions": 17.6
+      }
+    }
+  },
+  "web-bakery-long": {
+    "requestText": "We run a small bakery. We want a website with our menu, online ordering with UPI payments, and a map showing our location. Colors should match our logo which we will send. We need it live before Diwali. Budget is up to 40,000 rupees. Please make it look warm and friendly.",
+    "domain": "Web Development",
+    "subdomain": null,
+    "domainConfidence": 0.26,
+    "requirements": [
+      {
+        "id": "r1",
+        "item": "A website for the bakery",
+        "status": "confirmed",
+        "quote": "We want a website with our menu, online ordering with UPI payments, and a map showing our location.",
+        "quoteStart": 23,
+        "quoteEnd": 122,
+        "quoteVerified": true
+      },
+      {
+        "id": "r2",
+        "item": "Display the bakery's menu on the website",
+        "status": "confirmed",
+        "quote": "We want a website with our menu, online ordering with UPI payments, and a map showing our location.",
+        "quoteStart": 23,
+        "quoteEnd": 122,
+        "quoteVerified": true
+      },
+      {
+        "id": "r3",
+        "item": "Online ordering functionality with UPI payments",
+        "status": "confirmed",
+        "quote": "We want a website with our menu, online ordering with UPI payments, and a map showing our location.",
+        "quoteStart": 23,
+        "quoteEnd": 122,
+        "quoteVerified": true
+      },
+      {
+        "id": "r4",
+        "item": "Map showing the bakery's location",
+        "status": "confirmed",
+        "quote": "We want a website with our menu, online ordering with UPI payments, and a map showing our location.",
+        "quoteStart": 23,
+        "quoteEnd": 122,
+        "quoteVerified": true
+      },
+      {
+        "id": "r5",
+        "item": "Website colors should match the logo",
+        "status": "confirmed",
+        "quote": "Colors should match our logo which we will send.",
+        "quoteStart": 123,
+        "quoteEnd": 171,
+        "quoteVerified": true
+      },
+      {
+        "id": "r6",
+        "item": "Website to be live before Diwali",
+        "status": "confirmed",
+        "quote": "We need it live before Diwali.",
+        "quoteStart": 172,
+        "quoteEnd": 202,
+        "quoteVerified": true
+      },
+      {
+        "id": "r7",
+        "item": "Project budget up to 40,000 rupees",
+        "status": "confirmed",
+        "quote": "Budget is up to 40,000 rupees.",
+        "quoteStart": 203,
+        "quoteEnd": 233,
+        "quoteVerified": true
+      },
+      {
+        "id": "r8",
+        "item": "Design should look warm and friendly",
+        "status": "unclear",
+        "quote": "Please make it look warm and friendly.",
+        "quoteStart": 234,
+        "quoteEnd": 272,
+        "quoteVerified": true
+      },
+      {
+        "id": "r9",
+        "item": "UPI payment gateway details",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r10",
+        "item": "Hosting provider",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r11",
+        "item": "Domain name",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r12",
+        "item": "Menu content",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r13",
+        "item": "Responsive design",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      }
+    ],
+    "brief": {
+      "project": "A website for the bakery",
+      "fields": [
+        {
+          "label": "Project type",
+          "value": "Web Development"
+        },
+        {
+          "label": "A website for the bakery",
+          "value": "We want a website with our menu, online ordering with UPI payments, and a map showing our location."
+        },
+        {
+          "label": "Display the bakery's menu on the website",
+          "value": "We want a website with our menu, online ordering with UPI payments, and a map showing our location."
+        },
+        {
+          "label": "Online ordering functionality with UPI payments",
+          "value": "We want a website with our menu, online ordering with UPI payments, and a map showing our location."
+        },
+        {
+          "label": "Map showing the bakery's location",
+          "value": "We want a website with our menu, online ordering with UPI payments, and a map showing our location."
+        },
+        {
+          "label": "Website colors should match the logo",
+          "value": "Colors should match our logo which we will send."
+        },
+        {
+          "label": "Website to be live before Diwali",
+          "value": "We need it live before Diwali."
+        },
+        {
+          "label": "Project budget up to 40,000 rupees",
+          "value": "Budget is up to 40,000 rupees."
+        },
+        {
+          "label": "Design should look warm and friendly",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "UPI payment gateway details",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Hosting provider",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Domain name",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Menu content",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Responsive design",
+          "value": "To be confirmed"
+        }
+      ]
+    },
+    "deliverables": [
+      {
+        "id": "d1",
+        "label": "A website for the bakery",
+        "status": "confirmed"
+      },
+      {
+        "id": "d2",
+        "label": "Display the bakery's menu on the website",
+        "status": "confirmed"
+      },
+      {
+        "id": "d3",
+        "label": "Online ordering functionality with UPI payments",
+        "status": "confirmed"
+      },
+      {
+        "id": "d4",
+        "label": "Map showing the bakery's location",
+        "status": "confirmed"
+      },
+      {
+        "id": "d5",
+        "label": "Website colors should match the logo",
+        "status": "confirmed"
+      },
+      {
+        "id": "d6",
+        "label": "Website to be live before Diwali",
+        "status": "confirmed"
+      },
+      {
+        "id": "d7",
+        "label": "Project budget up to 40,000 rupees",
+        "status": "confirmed"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Could you tell us about upi payment gateway details for this project?",
+        "priority": 1,
+        "relatedTo": "r9"
+      },
+      {
+        "id": "q2",
+        "text": "Could you tell us about hosting provider for this project?",
+        "priority": 2,
+        "relatedTo": "r10"
+      },
+      {
+        "id": "q3",
+        "text": "Could you tell us about domain name for this project?",
+        "priority": 3,
+        "relatedTo": "r11"
+      },
+      {
+        "id": "q4",
+        "text": "Could you tell us about menu content for this project?",
+        "priority": 4,
+        "relatedTo": "r12"
+      },
+      {
+        "id": "q5",
+        "text": "Could you tell us about responsive design for this project?",
+        "priority": 5,
+        "relatedTo": "r13"
+      },
+      {
+        "id": "q6",
+        "text": "You mentioned \"Please make it look warm and friendly.\". What does that mean for you, and can you share an example?",
+        "priority": 6,
+        "relatedTo": "r8"
+      }
+    ],
+    "suggestedDeliverables": [],
+    "projectStatus": "needs_clarification",
+    "counts": {
+      "confirmed": 7,
+      "unclear": 1,
+      "missing": 5
+    },
+    "warnings": [
+      "questions step failed, so a simpler fallback was used: questions failed: Question refers to an unknown gap: warm and friendly design"
+    ],
+    "meta": {
+      "model": "openai/gpt-oss-120b",
+      "fast": true,
+      "seconds": 87.8,
+      "steps": {
+        "extract": 14.5,
+        "gaps": 23.9
+      }
+    }
+  },
+  "web-one-word": {
+    "requestText": "website",
+    "domain": "Web Development",
+    "subdomain": null,
+    "domainConfidence": 0.73,
+    "requirements": [
+      {
+        "id": "r1",
+        "item": "Need a website",
+        "status": "confirmed",
+        "quote": "website",
+        "quoteStart": 0,
+        "quoteEnd": 7,
+        "quoteVerified": true
+      },
+      {
+        "id": "r2",
+        "item": "Purpose of the website",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r3",
+        "item": "Target audience",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r4",
+        "item": "Design preferences",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r5",
+        "item": "Functional features",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r6",
+        "item": "Content provision",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r7",
+        "item": "Budget",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r8",
+        "item": "Timeline or launch date",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r9",
+        "item": "Hosting and domain requirements",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      }
+    ],
+    "brief": {
+      "project": "Need a website",
+      "fields": [
+        {
+          "label": "Project type",
+          "value": "Web Development"
+        },
+        {
+          "label": "Need a website",
+          "value": "website"
+        },
+        {
+          "label": "Purpose of the website",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Target audience",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Design preferences",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Functional features",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Content provision",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Budget",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Timeline or launch date",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Hosting and domain requirements",
+          "value": "To be confirmed"
+        }
+      ]
+    },
+    "deliverables": [
+      {
+        "id": "d1",
+        "label": "Need a website",
+        "status": "confirmed"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What is the main purpose of the website (e.g., showcase services, sell products, provide information)?",
+        "priority": 1,
+        "relatedTo": "r2"
+      },
+      {
+        "id": "q2",
+        "text": "Who is the intended audience for the website (e.g., customers, members, general public)?",
+        "priority": 2,
+        "relatedTo": "r3"
+      },
+      {
+        "id": "q3",
+        "text": "Which features do you need on the website (e.g., contact form, blog, online store, booking system)?",
+        "priority": 3,
+        "relatedTo": "r5"
+      },
+      {
+        "id": "q4",
+        "text": "What is your expected budget range for this website project?",
+        "priority": 4,
+        "relatedTo": "r7"
+      },
+      {
+        "id": "q5",
+        "text": "When would you like the website to be launched or what is your target completion date?",
+        "priority": 5,
+        "relatedTo": "r8"
+      },
+      {
+        "id": "q6",
+        "text": "Do you have any design preferences, brand colors, or examples of websites you like?",
+        "priority": 6,
+        "relatedTo": "r4"
+      },
+      {
+        "id": "q7",
+        "text": "Will you provide the text, images, and other media for the site, or should I create or source them?",
+        "priority": 7,
+        "relatedTo": "r6"
+      },
+      {
+        "id": "q8",
+        "text": "Do you already have a domain name and hosting, or would you like assistance setting them up?",
+        "priority": 8,
+        "relatedTo": "r9"
+      }
+    ],
+    "suggestedDeliverables": [],
+    "projectStatus": "needs_clarification",
+    "counts": {
+      "confirmed": 1,
+      "unclear": 0,
+      "missing": 8
+    },
+    "warnings": [],
+    "meta": {
+      "model": "openai/gpt-oss-120b",
+      "fast": true,
+      "seconds": 45.2,
+      "steps": {
+        "extract": 9.9,
+        "gaps": 12.3,
+        "questions": 23.0
+      }
+    }
+  },
+  "mobile-salon": {
+    "requestText": "We want a simple app for booking salon appointments, with reminders.",
+    "domain": "Mobile App Development",
+    "subdomain": null,
+    "domainConfidence": 0.38,
+    "requirements": [
+      {
+        "id": "r1",
+        "item": "App for booking salon appointments",
+        "status": "confirmed",
+        "quote": "We want a simple app for booking salon appointments, with reminders.",
+        "quoteStart": 0,
+        "quoteEnd": 68,
+        "quoteVerified": true
+      },
+      {
+        "id": "r2",
+        "item": "App should be simple",
+        "status": "unclear",
+        "quote": "simple",
+        "quoteStart": 10,
+        "quoteEnd": 16,
+        "quoteVerified": true
+      },
+      {
+        "id": "r3",
+        "item": "App should provide reminders",
+        "status": "confirmed",
+        "quote": "We want a simple app for booking salon appointments, with reminders.",
+        "quoteStart": 0,
+        "quoteEnd": 68,
+        "quoteVerified": true
+      },
+      {
+        "id": "r4",
+        "item": "Target platforms (iOS, Android)",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r5",
+        "item": "User authentication method",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r6",
+        "item": "Notification type for reminders",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r7",
+        "item": "Salon admin interface",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r8",
+        "item": "Project timeline or launch date",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r9",
+        "item": "Budget or cost constraints",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      }
+    ],
+    "brief": {
+      "project": "App for booking salon appointments",
+      "fields": [
+        {
+          "label": "Project type",
+          "value": "Mobile App Development"
+        },
+        {
+          "label": "App for booking salon appointments",
+          "value": "We want a simple app for booking salon appointments, with reminders."
+        },
+        {
+          "label": "App should be simple",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "App should provide reminders",
+          "value": "We want a simple app for booking salon appointments, with reminders."
+        },
+        {
+          "label": "Target platforms (iOS, Android)",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "User authentication method",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Notification type for reminders",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Salon admin interface",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Project timeline or launch date",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Budget or cost constraints",
+          "value": "To be confirmed"
+        }
+      ]
+    },
+    "deliverables": [
+      {
+        "id": "d1",
+        "label": "App for booking salon appointments",
+        "status": "confirmed"
+      },
+      {
+        "id": "d2",
+        "label": "App should provide reminders",
+        "status": "confirmed"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Which mobile platforms should the app support – iOS, Android, or both?",
+        "priority": 1,
+        "relatedTo": "r4"
+      },
+      {
+        "id": "q2",
+        "text": "How would you like users to sign up and log in – email/password, social media accounts, phone number, or another method?",
+        "priority": 2,
+        "relatedTo": "r5"
+      },
+      {
+        "id": "q3",
+        "text": "What type of reminders would you prefer – push notifications, SMS messages, email, or a combination?",
+        "priority": 3,
+        "relatedTo": "r6"
+      },
+      {
+        "id": "q4",
+        "text": "What features should the salon’s admin side include for managing appointments and settings?",
+        "priority": 4,
+        "relatedTo": "r7"
+      },
+      {
+        "id": "q5",
+        "text": "When you say a \"simple\" app, are there specific features you want to include or exclude, and how minimal should the user interface be?",
+        "priority": 5,
+        "relatedTo": null
+      },
+      {
+        "id": "q6",
+        "text": "Do you have a target launch date or overall timeline for the project?",
+        "priority": 6,
+        "relatedTo": "r8"
+      },
+      {
+        "id": "q7",
+        "text": "What budget range are you planning for this project?",
+        "priority": 7,
+        "relatedTo": "r9"
+      }
+    ],
+    "suggestedDeliverables": [],
+    "projectStatus": "needs_clarification",
+    "counts": {
+      "confirmed": 2,
+      "unclear": 1,
+      "missing": 6
+    },
+    "warnings": [],
+    "meta": {
+      "model": "openai/gpt-oss-120b",
+      "fast": true,
+      "seconds": 50.4,
+      "steps": {
+        "extract": 10.8,
+        "gaps": 20.4,
+        "questions": 19.3
+      }
+    }
+  },
+  "mobile-fitness": {
+    "requestText": "Build an iOS and Android fitness app where users log workouts, track weight and see weekly charts. Needs login with Google. Budget is 2 lakh rupees.",
+    "domain": "Mobile App Development",
+    "subdomain": null,
+    "domainConfidence": 0.39,
+    "requirements": [
+      {
+        "id": "r1",
+        "item": "Support both iOS and Android platforms",
+        "status": "confirmed",
+        "quote": "Build an iOS and Android fitness app",
+        "quoteStart": 0,
+        "quoteEnd": 36,
+        "quoteVerified": true
+      },
+      {
+        "id": "r2",
+        "item": "Users can log workouts",
+        "status": "confirmed",
+        "quote": "where users log workouts",
+        "quoteStart": 37,
+        "quoteEnd": 61,
+        "quoteVerified": true
+      },
+      {
+        "id": "r3",
+        "item": "Users can track weight",
+        "status": "confirmed",
+        "quote": "track weight",
+        "quoteStart": 63,
+        "quoteEnd": 75,
+        "quoteVerified": true
+      },
+      {
+        "id": "r4",
+        "item": "Users can see weekly charts",
+        "status": "confirmed",
+        "quote": "see weekly charts",
+        "quoteStart": 80,
+        "quoteEnd": 97,
+        "quoteVerified": true
+      },
+      {
+        "id": "r5",
+        "item": "Login with Google",
+        "status": "confirmed",
+        "quote": "Needs login with Google",
+        "quoteStart": 99,
+        "quoteEnd": 122,
+        "quoteVerified": true
+      },
+      {
+        "id": "r6",
+        "item": "Project timeline",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r7",
+        "item": "Design specifications",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r8",
+        "item": "Supported OS versions",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r9",
+        "item": "Backend and data storage",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r10",
+        "item": "Data privacy/compliance",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r11",
+        "item": "Additional authentication methods",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      }
+    ],
+    "brief": {
+      "project": "Support both iOS and Android platforms",
+      "fields": [
+        {
+          "label": "Project type",
+          "value": "Mobile App Development"
+        },
+        {
+          "label": "Support both iOS and Android platforms",
+          "value": "Build an iOS and Android fitness app"
+        },
+        {
+          "label": "Users can log workouts",
+          "value": "where users log workouts"
+        },
+        {
+          "label": "Users can track weight",
+          "value": "track weight"
+        },
+        {
+          "label": "Users can see weekly charts",
+          "value": "see weekly charts"
+        },
+        {
+          "label": "Login with Google",
+          "value": "Needs login with Google"
+        },
+        {
+          "label": "Project timeline",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Design specifications",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Supported OS versions",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Backend and data storage",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Data privacy/compliance",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Additional authentication methods",
+          "value": "To be confirmed"
+        }
+      ]
+    },
+    "deliverables": [
+      {
+        "id": "d1",
+        "label": "Support both iOS and Android platforms",
+        "status": "confirmed"
+      },
+      {
+        "id": "d2",
+        "label": "Users can log workouts",
+        "status": "confirmed"
+      },
+      {
+        "id": "d3",
+        "label": "Users can track weight",
+        "status": "confirmed"
+      },
+      {
+        "id": "d4",
+        "label": "Users can see weekly charts",
+        "status": "confirmed"
+      },
+      {
+        "id": "d5",
+        "label": "Login with Google",
+        "status": "confirmed"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What is your desired launch or delivery date for the fitness app?",
+        "priority": 1,
+        "relatedTo": "r6"
+      },
+      {
+        "id": "q2",
+        "text": "Do you have an existing server or database for storing workout and weight data, or should we set up a new backend solution?",
+        "priority": 2,
+        "relatedTo": "r9"
+      },
+      {
+        "id": "q3",
+        "text": "Are there any specific data protection or health‑information compliance standards (e.g., GDPR, HIPAA) that the app must meet?",
+        "priority": 3,
+        "relatedTo": "r10"
+      },
+      {
+        "id": "q4",
+        "text": "Can you describe your preferred visual style, branding colors, or any reference apps you like for the UI/UX?",
+        "priority": 4,
+        "relatedTo": "r7"
+      },
+      {
+        "id": "q5",
+        "text": "Which minimum iOS and Android versions should the app support?",
+        "priority": 5,
+        "relatedTo": "r8"
+      },
+      {
+        "id": "q6",
+        "text": "Besides Google login, would you like to offer other authentication options such as email/password or Apple Sign‑In?",
+        "priority": 6,
+        "relatedTo": "r11"
+      },
+      {
+        "id": "q7",
+        "text": "Is the 2 lakh rupee budget fixed, or is there flexibility to adjust it if the scope changes?",
+        "priority": 7,
+        "relatedTo": null
+      }
+    ],
+    "suggestedDeliverables": [],
+    "projectStatus": "needs_clarification",
+    "counts": {
+      "confirmed": 5,
+      "unclear": 0,
+      "missing": 6
+    },
+    "warnings": [],
+    "meta": {
+      "model": "openai/gpt-oss-120b",
+      "fast": true,
+      "seconds": 48.3,
+      "steps": {
+        "extract": 13.0,
+        "gaps": 21.4,
+        "questions": 13.9
+      }
+    }
+  },
+  "graphic-logo": {
+    "requestText": "I need a logo and a promotional brochure for my new restaurant. The logo should be simple and modern.",
+    "domain": "Graphic Design",
+    "subdomain": null,
+    "domainConfidence": 0.36,
+    "requirements": [
+      {
+        "id": "r1",
+        "item": "Logo for the new restaurant",
+        "status": "confirmed",
+        "quote": "I need a logo",
+        "quoteStart": 0,
+        "quoteEnd": 13,
+        "quoteVerified": true
+      },
+      {
+        "id": "r2",
+        "item": "Promotional brochure for the new restaurant",
+        "status": "unclear",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r3",
+        "item": "Logo should be simple and modern",
+        "status": "unclear",
+        "quote": "simple and modern",
+        "quoteStart": 83,
+        "quoteEnd": 100,
+        "quoteVerified": true
+      },
+      {
+        "id": "r4",
+        "item": "Brand color palette or style guidelines",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r5",
+        "item": "Logo file formats and dimensions",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r6",
+        "item": "Brochure content and specifications",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r7",
+        "item": "Project timeline or deadline",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r8",
+        "item": "Budget or payment terms",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      }
+    ],
+    "brief": {
+      "project": "Logo for the new restaurant",
+      "fields": [
+        {
+          "label": "Project type",
+          "value": "Graphic Design"
+        },
+        {
+          "label": "Logo for the new restaurant",
+          "value": "I need a logo"
+        },
+        {
+          "label": "Promotional brochure for the new restaurant",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Logo should be simple and modern",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Brand color palette or style guidelines",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Logo file formats and dimensions",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Brochure content and specifications",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Project timeline or deadline",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Budget or payment terms",
+          "value": "To be confirmed"
+        }
+      ]
+    },
+    "deliverables": [
+      {
+        "id": "d1",
+        "label": "Logo for the new restaurant",
+        "status": "confirmed"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Do you have any existing brand colors, color palette, or style guidelines that should be used for the logo and brochure?",
+        "priority": 1,
+        "relatedTo": "r4"
+      },
+      {
+        "id": "q2",
+        "text": "What file formats (e.g., PNG, SVG, EPS) and dimensions or sizes do you need for the final logo files?",
+        "priority": 2,
+        "relatedTo": "r5"
+      },
+      {
+        "id": "q3",
+        "text": "Can you provide the text, images, desired page count, and size (e.g., A4, tri‑fold) for the promotional brochure?",
+        "priority": 3,
+        "relatedTo": "r6"
+      },
+      {
+        "id": "q4",
+        "text": "When would you like the logo and brochure to be completed and delivered?",
+        "priority": 4,
+        "relatedTo": "r7"
+      },
+      {
+        "id": "q5",
+        "text": "What is your expected budget or payment arrangement for this logo and brochure project?",
+        "priority": 5,
+        "relatedTo": "r8"
+      },
+      {
+        "id": "q6",
+        "text": "Can you describe any preferences for the logo’s typography, icon style, or color tone to achieve a simple and modern look?",
+        "priority": 6,
+        "relatedTo": null
+      }
+    ],
+    "suggestedDeliverables": [],
+    "projectStatus": "needs_clarification",
+    "counts": {
+      "confirmed": 1,
+      "unclear": 2,
+      "missing": 5
+    },
+    "warnings": [
+      "Quote for 'Promotional brochure for the new restaurant' was not found in the request, so it is marked To be confirmed."
+    ],
+    "meta": {
+      "model": "openai/gpt-oss-120b",
+      "fast": true,
+      "seconds": 46.0,
+      "steps": {
+        "extract": 12.6,
+        "gaps": 19.1,
+        "questions": 14.3
+      }
+    }
+  },
+  "graphic-instagram": {
+    "requestText": "Design 5 Instagram post templates for my bakery in pastel colors. Delivery by Friday.",
+    "domain": "Graphic Design",
+    "subdomain": null,
+    "domainConfidence": 0.24,
+    "requirements": [
+      {
+        "id": "r1",
+        "item": "Create 5 Instagram post templates",
+        "status": "confirmed",
+        "quote": "Design 5 Instagram post templates",
+        "quoteStart": 0,
+        "quoteEnd": 33,
+        "quoteVerified": true
+      },
+      {
+        "id": "r2",
+        "item": "Templates should reflect a bakery theme",
+        "status": "confirmed",
+        "quote": "for my bakery",
+        "quoteStart": 34,
+        "quoteEnd": 47,
+        "quoteVerified": true
+      },
+      {
+        "id": "r3",
+        "item": "Use pastel colors in the designs",
+        "status": "confirmed",
+        "quote": "in pastel colors",
+        "quoteStart": 48,
+        "quoteEnd": 64,
+        "quoteVerified": true
+      },
+      {
+        "id": "r4",
+        "item": "Deliver the final designs by Friday",
+        "status": "confirmed",
+        "quote": "Delivery by Friday",
+        "quoteStart": 66,
+        "quoteEnd": 84,
+        "quoteVerified": true
+      },
+      {
+        "id": "r5",
+        "item": "Instagram post dimensions/specifications",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r6",
+        "item": "Brand assets (logo, color palette, imagery)",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r7",
+        "item": "Copy/text content for the posts",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r8",
+        "item": "File format and delivery method",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r9",
+        "item": "Budget and payment terms",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r10",
+        "item": "Number of revisions allowed",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      }
+    ],
+    "brief": {
+      "project": "Create 5 Instagram post templates",
+      "fields": [
+        {
+          "label": "Project type",
+          "value": "Graphic Design"
+        },
+        {
+          "label": "Create 5 Instagram post templates",
+          "value": "Design 5 Instagram post templates"
+        },
+        {
+          "label": "Templates should reflect a bakery theme",
+          "value": "for my bakery"
+        },
+        {
+          "label": "Use pastel colors in the designs",
+          "value": "in pastel colors"
+        },
+        {
+          "label": "Deliver the final designs by Friday",
+          "value": "Delivery by Friday"
+        },
+        {
+          "label": "Instagram post dimensions/specifications",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Brand assets (logo, color palette, imagery)",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Copy/text content for the posts",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "File format and delivery method",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Budget and payment terms",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Number of revisions allowed",
+          "value": "To be confirmed"
+        }
+      ]
+    },
+    "deliverables": [
+      {
+        "id": "d1",
+        "label": "Create 5 Instagram post templates",
+        "status": "confirmed"
+      },
+      {
+        "id": "d2",
+        "label": "Templates should reflect a bakery theme",
+        "status": "confirmed"
+      },
+      {
+        "id": "d3",
+        "label": "Use pastel colors in the designs",
+        "status": "confirmed"
+      },
+      {
+        "id": "d4",
+        "label": "Deliver the final designs by Friday",
+        "status": "confirmed"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Could you provide your bakery’s logo, brand color palette, and any imagery you’d like included in the Instagram templates?",
+        "priority": 1,
+        "relatedTo": "r6"
+      },
+      {
+        "id": "q2",
+        "text": "What text or messages would you like featured on each of the five Instagram post templates?",
+        "priority": 2,
+        "relatedTo": "r7"
+      },
+      {
+        "id": "q3",
+        "text": "What is your budget for this project, and which payment method or schedule do you prefer?",
+        "priority": 3,
+        "relatedTo": "r9"
+      },
+      {
+        "id": "q4",
+        "text": "In which file format(s) would you like to receive the final Instagram templates, and how would you prefer them delivered (e.g., email, cloud link)?",
+        "priority": 4,
+        "relatedTo": "r8"
+      },
+      {
+        "id": "q5",
+        "text": "How many rounds of revisions would you like included for the Instagram templates?",
+        "priority": 5,
+        "relatedTo": "r10"
+      }
+    ],
+    "suggestedDeliverables": [],
+    "projectStatus": "needs_clarification",
+    "counts": {
+      "confirmed": 4,
+      "unclear": 0,
+      "missing": 6
+    },
+    "warnings": [],
+    "meta": {
+      "model": "openai/gpt-oss-120b",
+      "fast": true,
+      "seconds": 54.0,
+      "steps": {
+        "extract": 16.1,
+        "gaps": 15.8,
+        "questions": 22.1
+      }
+    }
+  },
+  "marketing-traffic": {
+    "requestText": "I want to increase traffic to my business website. We need an SEO strategy and social media campaigns.",
+    "domain": "Digital Marketing",
+    "subdomain": null,
+    "domainConfidence": 0.39,
+    "requirements": [
+      {
+        "id": "r1",
+        "item": "Increase traffic to the business website",
+        "status": "confirmed",
+        "quote": "I want to increase traffic to my business website.",
+        "quoteStart": 0,
+        "quoteEnd": 50,
+        "quoteVerified": true
+      },
+      {
+        "id": "r2",
+        "item": "Develop an SEO strategy",
+        "status": "confirmed",
+        "quote": "We need an SEO strategy",
+        "quoteStart": 51,
+        "quoteEnd": 74,
+        "quoteVerified": true
+      },
+      {
+        "id": "r3",
+        "item": "Create social media campaigns",
+        "status": "confirmed",
+        "quote": "social media campaigns",
+        "quoteStart": 79,
+        "quoteEnd": 101,
+        "quoteVerified": true
+      },
+      {
+        "id": "r4",
+        "item": "Budget",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r5",
+        "item": "Timeline or deadline",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r6",
+        "item": "Target audience",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r7",
+        "item": "Current website URL and existing SEO status",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r8",
+        "item": "Preferred social media platforms",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      }
+    ],
+    "brief": {
+      "project": "Increase traffic to the business website",
+      "fields": [
+        {
+          "label": "Project type",
+          "value": "Digital Marketing"
+        },
+        {
+          "label": "Increase traffic to the business website",
+          "value": "I want to increase traffic to my business website."
+        },
+        {
+          "label": "Develop an SEO strategy",
+          "value": "We need an SEO strategy"
+        },
+        {
+          "label": "Create social media campaigns",
+          "value": "social media campaigns"
+        },
+        {
+          "label": "Budget",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Timeline or deadline",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Target audience",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Current website URL and existing SEO status",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Preferred social media platforms",
+          "value": "To be confirmed"
+        }
+      ]
+    },
+    "deliverables": [
+      {
+        "id": "d1",
+        "label": "Increase traffic to the business website",
+        "status": "confirmed"
+      },
+      {
+        "id": "d2",
+        "label": "Develop an SEO strategy",
+        "status": "confirmed"
+      },
+      {
+        "id": "d3",
+        "label": "Create social media campaigns",
+        "status": "confirmed"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What is your expected budget for the SEO and social media campaign project?",
+        "priority": 1,
+        "relatedTo": "r4"
+      },
+      {
+        "id": "q2",
+        "text": "When would you like the project to be completed or what is your target launch date?",
+        "priority": 2,
+        "relatedTo": "r5"
+      },
+      {
+        "id": "q3",
+        "text": "Who is your primary target audience (e.g., demographics, interests) for the website and social media efforts?",
+        "priority": 3,
+        "relatedTo": "r6"
+      },
+      {
+        "id": "q4",
+        "text": "Please provide the URL of your current website and any existing SEO performance data you have (e.g., rankings, traffic reports).",
+        "priority": 4,
+        "relatedTo": "r7"
+      },
+      {
+        "id": "q5",
+        "text": "What specific traffic goals do you have (e.g., number of visitors per month, percentage increase)?",
+        "priority": 5,
+        "relatedTo": null
+      },
+      {
+        "id": "q6",
+        "text": "What are the main focus areas you want the SEO strategy to address (e.g., keyword research, on‑page optimization, link building)?",
+        "priority": 6,
+        "relatedTo": null
+      },
+      {
+        "id": "q7",
+        "text": "Which social media platforms do you prefer to use for your campaigns (e.g., Facebook, Instagram, LinkedIn, Twitter)?",
+        "priority": 7,
+        "relatedTo": "r8"
+      },
+      {
+        "id": "q8",
+        "text": "What type of content and how often would you like to run social media campaigns (e.g., posts per week, promotional vs. educational)?",
+        "priority": 8,
+        "relatedTo": null
+      }
+    ],
+    "suggestedDeliverables": [],
+    "projectStatus": "needs_clarification",
+    "counts": {
+      "confirmed": 3,
+      "unclear": 0,
+      "missing": 5
+    },
+    "warnings": [],
+    "meta": {
+      "model": "openai/gpt-oss-120b",
+      "fast": true,
+      "seconds": 44.4,
+      "steps": {
+        "extract": 5.4,
+        "gaps": 17.8,
+        "questions": 21.2
+      }
+    }
+  },
+  "marketing-vague": {
+    "requestText": "Help us get more customers soon. We have a small budget.",
+    "domain": "unknown",
+    "subdomain": null,
+    "domainConfidence": 0.42,
+    "requirements": [
+      {
+        "id": "r1",
+        "item": "Acquire more customers soon",
+        "status": "confirmed",
+        "quote": "Help us get more customers soon.",
+        "quoteStart": 0,
+        "quoteEnd": 32,
+        "quoteVerified": true
+      },
+      {
+        "id": "r2",
+        "item": "Operate within a small budget",
+        "status": "confirmed",
+        "quote": "We have a small budget.",
+        "quoteStart": 33,
+        "quoteEnd": 56,
+        "quoteVerified": true
+      },
+      {
+        "id": "r3",
+        "item": "Meaning of \"soon\"",
+        "status": "unclear",
+        "quote": "soon",
+        "quoteStart": 27,
+        "quoteEnd": 31,
+        "quoteVerified": true
+      },
+      {
+        "id": "r4",
+        "item": "Target audience",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r5",
+        "item": "Marketing channels",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r6",
+        "item": "Exact budget amount",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r7",
+        "item": "Timeline or launch date",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r8",
+        "item": "Success metrics",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      }
+    ],
+    "brief": {
+      "project": "Acquire more customers soon",
+      "fields": [
+        {
+          "label": "Acquire more customers soon",
+          "value": "Help us get more customers soon."
+        },
+        {
+          "label": "Operate within a small budget",
+          "value": "We have a small budget."
+        },
+        {
+          "label": "Meaning of \"soon\"",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Target audience",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Marketing channels",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Exact budget amount",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Timeline or launch date",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Success metrics",
+          "value": "To be confirmed"
+        }
+      ]
+    },
+    "deliverables": [
+      {
+        "id": "d1",
+        "label": "Acquire more customers soon",
+        "status": "confirmed"
+      },
+      {
+        "id": "d2",
+        "label": "Operate within a small budget",
+        "status": "confirmed"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Who are the ideal customers you want to attract (e.g., demographics, interests, location)?",
+        "priority": 1,
+        "relatedTo": "r4"
+      },
+      {
+        "id": "q2",
+        "text": "Which marketing channels do you prefer or have used before (e.g., social media, email, search ads)?",
+        "priority": 2,
+        "relatedTo": "r5"
+      },
+      {
+        "id": "q3",
+        "text": "What is the maximum amount you are willing to spend on customer acquisition?",
+        "priority": 3,
+        "relatedTo": "r6"
+      },
+      {
+        "id": "q4",
+        "text": "By when do you need to start seeing new customers or have the campaign launched?",
+        "priority": 4,
+        "relatedTo": "r7"
+      },
+      {
+        "id": "q5",
+        "text": "What key performance indicators will you use to judge the success of the acquisition effort (e.g., number of new customers, cost per acquisition)?",
+        "priority": 5,
+        "relatedTo": "r8"
+      }
+    ],
+    "suggestedDeliverables": [],
+    "projectStatus": "needs_clarification",
+    "counts": {
+      "confirmed": 2,
+      "unclear": 1,
+      "missing": 5
+    },
+    "warnings": [],
+    "meta": {
+      "model": "openai/gpt-oss-120b",
+      "fast": true,
+      "seconds": 47.6,
+      "steps": {
+        "extract": 13.8,
+        "gaps": 13.9,
+        "questions": 19.9
+      }
+    }
+  },
+  "uiux-food": {
+    "requestText": "I need wireframes and an interactive prototype for a food delivery application. The design should be easy for users to navigate.",
+    "domain": "UI/UX Design",
+    "subdomain": null,
+    "domainConfidence": 0.38,
+    "requirements": [
+      {
+        "id": "r1",
+        "item": "Wireframes and an interactive prototype for a food delivery application",
+        "status": "confirmed",
+        "quote": "I need wireframes and an interactive prototype for a food delivery application.",
+        "quoteStart": 0,
+        "quoteEnd": 79,
+        "quoteVerified": true
+      },
+      {
+        "id": "r2",
+        "item": "Design should be easy for users to navigate",
+        "status": "unclear",
+        "quote": "easy",
+        "quoteStart": 101,
+        "quoteEnd": 105,
+        "quoteVerified": true
+      },
+      {
+        "id": "r3",
+        "item": "Target platforms (iOS, Android, web)",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r4",
+        "item": "Branding guidelines or visual style preferences",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r5",
+        "item": "Detailed user flows and core features",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r6",
+        "item": "Project timeline or deadline",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r7",
+        "item": "Budget or payment terms",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      }
+    ],
+    "brief": {
+      "project": "Wireframes and an interactive prototype for a food delivery application",
+      "fields": [
+        {
+          "label": "Project type",
+          "value": "UI/UX Design"
+        },
+        {
+          "label": "Wireframes and an interactive prototype for a food delivery application",
+          "value": "I need wireframes and an interactive prototype for a food delivery application."
+        },
+        {
+          "label": "Design should be easy for users to navigate",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Target platforms (iOS, Android, web)",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Branding guidelines or visual style preferences",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Detailed user flows and core features",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Project timeline or deadline",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Budget or payment terms",
+          "value": "To be confirmed"
+        }
+      ]
+    },
+    "deliverables": [
+      {
+        "id": "d1",
+        "label": "Wireframes and an interactive prototype for a food delivery application",
+        "status": "confirmed"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Which platforms (iOS, Android, web) should the wireframes and prototype be designed for?",
+        "priority": 1,
+        "relatedTo": "r3"
+      },
+      {
+        "id": "q2",
+        "text": "Can you describe the main user journeys and core features you want in the food delivery app (e.g., browsing restaurants, placing orders, payment, order tracking)?",
+        "priority": 2,
+        "relatedTo": "r5"
+      },
+      {
+        "id": "q3",
+        "text": "What is your desired deadline or launch date for the wireframes and interactive prototype?",
+        "priority": 3,
+        "relatedTo": "r6"
+      },
+      {
+        "id": "q4",
+        "text": "Do you have a budget range or preferred payment terms for this design project?",
+        "priority": 4,
+        "relatedTo": "r7"
+      },
+      {
+        "id": "q5",
+        "text": "Are there specific navigation patterns or usability standards you want the app to follow (e.g., bottom navigation, hamburger menu, minimal steps to order)?",
+        "priority": 5,
+        "relatedTo": null
+      },
+      {
+        "id": "q6",
+        "text": "Do you have existing branding guidelines, color palettes, or visual style preferences that should be reflected in the designs?",
+        "priority": 6,
+        "relatedTo": "r4"
+      }
+    ],
+    "suggestedDeliverables": [],
+    "projectStatus": "needs_clarification",
+    "counts": {
+      "confirmed": 1,
+      "unclear": 1,
+      "missing": 5
+    },
+    "warnings": [],
+    "meta": {
+      "model": "openai/gpt-oss-120b",
+      "fast": true,
+      "seconds": 42.3,
+      "steps": {
+        "extract": 11.0,
+        "gaps": 10.9,
+        "questions": 20.4
+      }
+    }
+  },
+  "mixed-domain": {
+    "requestText": "I want a mobile app and a website and a logo for my startup.",
+    "domain": "Mobile App Development",
+    "subdomain": null,
+    "domainConfidence": 0.43,
+    "requirements": [
+      {
+        "id": "r1",
+        "item": "Develop a mobile app for the startup",
+        "status": "confirmed",
+        "quote": "I want a mobile app",
+        "quoteStart": 0,
+        "quoteEnd": 19,
+        "quoteVerified": true
+      },
+      {
+        "id": "r2",
+        "item": "Create a website for the startup",
+        "status": "confirmed",
+        "quote": "and a website",
+        "quoteStart": 20,
+        "quoteEnd": 33,
+        "quoteVerified": true
+      },
+      {
+        "id": "r3",
+        "item": "Design a logo for the startup",
+        "status": "confirmed",
+        "quote": "and a logo",
+        "quoteStart": 34,
+        "quoteEnd": 44,
+        "quoteVerified": true
+      },
+      {
+        "id": "r4",
+        "item": "Target platforms (iOS/Android)",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r5",
+        "item": "Core functionality",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r6",
+        "item": "Target audience",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r7",
+        "item": "Design style/branding guidelines",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r8",
+        "item": "Budget",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r9",
+        "item": "Timeline or launch date",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      }
+    ],
+    "brief": {
+      "project": "Develop a mobile app for the startup",
+      "fields": [
+        {
+          "label": "Project type",
+          "value": "Mobile App Development"
+        },
+        {
+          "label": "Develop a mobile app for the startup",
+          "value": "I want a mobile app"
+        },
+        {
+          "label": "Create a website for the startup",
+          "value": "and a website"
+        },
+        {
+          "label": "Design a logo for the startup",
+          "value": "and a logo"
+        },
+        {
+          "label": "Target platforms (iOS/Android)",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Core functionality",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Target audience",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Design style/branding guidelines",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Budget",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Timeline or launch date",
+          "value": "To be confirmed"
+        }
+      ]
+    },
+    "deliverables": [
+      {
+        "id": "d1",
+        "label": "Develop a mobile app for the startup",
+        "status": "confirmed"
+      },
+      {
+        "id": "d2",
+        "label": "Create a website for the startup",
+        "status": "confirmed"
+      },
+      {
+        "id": "d3",
+        "label": "Design a logo for the startup",
+        "status": "confirmed"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Could you tell us about target platforms (ios/android) for this project?",
+        "priority": 1,
+        "relatedTo": "r4"
+      },
+      {
+        "id": "q2",
+        "text": "Could you tell us about core functionality for this project?",
+        "priority": 2,
+        "relatedTo": "r5"
+      },
+      {
+        "id": "q3",
+        "text": "Could you tell us about target audience for this project?",
+        "priority": 3,
+        "relatedTo": "r6"
+      },
+      {
+        "id": "q4",
+        "text": "Could you tell us about design style/branding guidelines for this project?",
+        "priority": 4,
+        "relatedTo": "r7"
+      },
+      {
+        "id": "q5",
+        "text": "Could you tell us about budget for this project?",
+        "priority": 5,
+        "relatedTo": "r8"
+      },
+      {
+        "id": "q6",
+        "text": "Could you tell us about timeline or launch date for this project?",
+        "priority": 6,
+        "relatedTo": "r9"
+      }
+    ],
+    "suggestedDeliverables": [],
+    "projectStatus": "needs_clarification",
+    "counts": {
+      "confirmed": 3,
+      "unclear": 0,
+      "missing": 6
+    },
+    "warnings": [
+      "questions step failed, so a simpler fallback was used: questions failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95yjqkvetq9t7qh0qz7f6t6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197511, Requested 3624. Please try again in 8m10.32s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    ],
+    "meta": {
+      "model": "openai/gpt-oss-120b",
+      "fast": true,
+      "seconds": 30.7,
+      "steps": {
+        "extract": 8.9,
+        "gaps": 15.3
+      }
+    }
+  },
+  "hindi-website": {
+    "requestText": "मुझे अपनी दुकान के लिए एक वेबसाइट चाहिए, सुंदर और तेज़।",
+    "domain": "unknown",
+    "subdomain": null,
+    "domainConfidence": 0.0,
+    "requirements": [
+      {
+        "id": "r1",
+        "item": "A website for the shop",
+        "status": "confirmed",
+        "quote": "मुझे अपनी दुकान के लिए एक वेबसाइट चाहिए",
+        "quoteStart": 0,
+        "quoteEnd": 39,
+        "quoteVerified": true
+      },
+      {
+        "id": "r2",
+        "item": "The website should be beautiful",
+        "status": "unclear",
+        "quote": "सुंदर",
+        "quoteStart": 41,
+        "quoteEnd": 46,
+        "quoteVerified": true
+      },
+      {
+        "id": "r3",
+        "item": "The website should be fast",
+        "status": "unclear",
+        "quote": "तेज़",
+        "quoteStart": 50,
+        "quoteEnd": 54,
+        "quoteVerified": true
+      },
+      {
+        "id": "r4",
+        "item": "Project budget",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r5",
+        "item": "Timeline / launch date",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r6",
+        "item": "Website purpose and functionality",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r7",
+        "item": "Content and pages",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r8",
+        "item": "Hosting and domain details",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      },
+      {
+        "id": "r9",
+        "item": "Target audience and language",
+        "status": "missing",
+        "quote": null,
+        "quoteStart": null,
+        "quoteEnd": null,
+        "quoteVerified": false
+      }
+    ],
+    "brief": {
+      "project": "A website for the shop",
+      "fields": [
+        {
+          "label": "A website for the shop",
+          "value": "मुझे अपनी दुकान के लिए एक वेबसाइट चाहिए"
+        },
+        {
+          "label": "The website should be beautiful",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "The website should be fast",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Project budget",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Timeline / launch date",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Website purpose and functionality",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Content and pages",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Hosting and domain details",
+          "value": "To be confirmed"
+        },
+        {
+          "label": "Target audience and language",
+          "value": "To be confirmed"
+        }
+      ]
+    },
+    "deliverables": [
+      {
+        "id": "d1",
+        "label": "A website for the shop",
+        "status": "confirmed"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Could you tell us about project budget for this project?",
+        "priority": 1,
+        "relatedTo": "r4"
+      },
+      {
+        "id": "q2",
+        "text": "Could you tell us about timeline / launch date for this project?",
+        "priority": 2,
+        "relatedTo": "r5"
+      },
+      {
+        "id": "q3",
+        "text": "Could you tell us about website purpose and functionality for this project?",
+        "priority": 3,
+        "relatedTo": "r6"
+      },
+      {
+        "id": "q4",
+        "text": "Could you tell us about content and pages for this project?",
+        "priority": 4,
+        "relatedTo": "r7"
+      },
+      {
+        "id": "q5",
+        "text": "Could you tell us about hosting and domain details for this project?",
+        "priority": 5,
+        "relatedTo": "r8"
+      },
+      {
+        "id": "q6",
+        "text": "Could you tell us about target audience and language for this project?",
+        "priority": 6,
+        "relatedTo": "r9"
+      },
+      {
+        "id": "q7",
+        "text": "You mentioned \"सुंदर\". What does that mean for you, and can you share an example?",
+        "priority": 7,
+        "relatedTo": "r2"
+      },
+      {
+        "id": "q8",
+        "text": "You mentioned \"तेज़\". What does that mean for you, and can you share an example?",
+        "priority": 8,
+        "relatedTo": "r3"
+      }
+    ],
+    "suggestedDeliverables": [],
+    "projectStatus": "needs_clarification",
+    "counts": {
+      "confirmed": 1,
+      "unclear": 2,
+      "missing": 6
+    },
+    "warnings": [
+      "gaps step failed, so a simpler fallback was used: gaps failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m95yjqkvetq9t7qh0qz7f6t6` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198975, Requested 3556. Please try again in 18m13.392s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    ],
+    "meta": {
+      "model": "openai/gpt-oss-120b",
+      "fast": true,
+      "seconds": 13.3,
+      "steps": {
+        "extract": 5.9
+      }
+    }
+  }
+}
