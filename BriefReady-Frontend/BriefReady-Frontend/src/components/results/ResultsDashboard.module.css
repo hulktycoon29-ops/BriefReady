@@ -115,15 +115,15 @@
   font-weight: 750;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #7F1D3F;
+  color: var(--color-accent);
 }
 
 .requestBadge {
   font-size: 0.72rem;
   font-weight: 600;
-  color: #806B74;
-  background: #FFF1F5;
-  border: 1px solid #F0DCE3;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
 }

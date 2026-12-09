@@ -192,7 +192,7 @@
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  color: #24131A;
+  color: var(--text-primary);
 }
 
 .historyTitle {
@@ -203,15 +203,15 @@
 .historyCount {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #806B74;
+  color: var(--text-secondary);
 }
 
 .historyEmpty {
   padding: 1rem;
   border-radius: 12px;
-  background: #FFF1F5;
-  border: 1px dashed #E9A3B8;
-  color: #806B74;
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-strong);
+  color: var(--text-secondary);
   font-size: 0.85rem;
 }
 
@@ -222,8 +222,8 @@
 }
 
 .historyItem {
-  background: rgba(255, 249, 250, 0.8);
-  border: 1px solid #F0DCE3;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
   border-radius: 14px;
   padding: 1rem;
   display: flex;
@@ -248,27 +248,27 @@
 .historyRound {
   font-size: 0.72rem;
   font-weight: 700;
-  color: #7F1D3F;
-  background: #FFF1F5;
-  border: 1px solid #F0DCE3;
+  color: var(--color-accent);
+  background: var(--bg-accent-soft);
+  border: 1px solid var(--border-strong);
   padding: 0.16rem 0.55rem;
   border-radius: 999px;
 }
 
 .historyTime {
   font-size: 0.76rem;
-  color: #806B74;
+  color: var(--text-secondary);
 }
 
 .historyQuestion {
   font-size: 0.88rem;
   font-weight: 700;
-  color: #24131A;
+  color: var(--text-primary);
 }
 
 .historyAnswer {
   font-size: 0.86rem;
-  color: #806B74;
+  color: var(--text-secondary);
   line-height: 1.5;
 }
 
