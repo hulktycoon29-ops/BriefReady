@@ -92,21 +92,21 @@
 .confirmedTone,
 .unclearTone,
 .missingTone {
-  background: rgba(127, 29, 63, 0.1);
-  border-color: rgba(127, 29, 63, 0.28);
-  color: #7F1D3F;
+  background: var(--bg-accent-soft);
+  border-color: var(--border-strong);
+  color: var(--color-accent);
 }
 
 .confirmedDot,
 .unclearDot,
 .missingDot {
-  background: #7F1D3F;
+  background: var(--color-accent);
 }
 
 .confirmedAccent,
 .unclearAccent,
 .missingAccent {
-  color: #9F4562;
+  color: var(--color-accent-strong);
 }
 
 .buckets {
