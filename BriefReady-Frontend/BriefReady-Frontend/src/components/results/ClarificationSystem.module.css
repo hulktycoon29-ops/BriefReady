@@ -118,6 +118,26 @@
   color: var(--text-secondary);
 }
 
+.copyOneBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.copyOneBtn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
 .questionText {
   font-size: 0.95rem;
   font-weight: 700;
