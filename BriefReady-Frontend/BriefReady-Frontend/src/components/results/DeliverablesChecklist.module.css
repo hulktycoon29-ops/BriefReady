@@ -150,12 +150,14 @@
   align-items: flex-start;
   gap: 1.35rem;
   margin-top: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .addInput {
   width: 100%;
   min-width: 0;
   padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
   border-radius: 10px;
   border: 1.5px solid var(--border-subtle);
   background: var(--bg-subtle);
