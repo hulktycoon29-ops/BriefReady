@@ -28,7 +28,7 @@ const dmSerifDisplay = DM_Serif_Display({
 });
 
 export const metadata: Metadata = {
-  title: "BriefReady — AI Project Brief Generator",
+  title: "BriefReady",
   description: "Generate structured, client-ready project briefs with AI.",
 };
 
