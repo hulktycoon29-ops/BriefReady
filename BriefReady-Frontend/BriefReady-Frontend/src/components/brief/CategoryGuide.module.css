@@ -30,11 +30,15 @@
 }
 
 .card {
-  background: linear-gradient(145deg, rgba(19, 30, 53, 0.9), rgba(13, 21, 39, 0.92));
-  border: 1.5px solid rgba(129, 140, 248, 0.42);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: var(--radius-lg);
   padding: 1.25rem;
-  box-shadow: 0 0 24px rgba(99, 102, 241, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 12px 32px rgba(127, 29, 63, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
@@ -43,8 +47,8 @@
 
 .card:hover {
   transform: translateY(-3px);
-  border-color: rgba(56, 189, 248, 0.7);
-  box-shadow: 0 16px 38px rgba(99, 102, 241, 0.32), 0 0 20px rgba(56, 189, 248, 0.22);
+  border-color: rgba(127, 29, 63, 0.35);
+  box-shadow: 0 18px 40px rgba(127, 29, 63, 0.14);
 }
 
 .cardTop {
@@ -58,10 +62,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4375rem;
-  padding: 0.25rem 0.625rem;
+  padding: 0.28rem 0.7rem;
   border-radius: 9999px;
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 700;
   border: 1px solid transparent;
 }
 
@@ -74,23 +78,21 @@
 .confirmedPill,
 .unclearPill,
 .missingPill {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.26), rgba(56, 189, 248, 0.16));
-  border-color: rgba(129, 140, 248, 0.6);
-  color: #e0e7ff;
-  box-shadow: 0 0 14px rgba(99, 102, 241, 0.28);
+  background: rgba(127, 29, 63, 0.1);
+  border-color: rgba(127, 29, 63, 0.28);
+  color: #7F1D3F;
 }
 
 .confirmedDot,
 .unclearDot,
 .missingDot {
-  background-color: #38bdf8;
-  box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+  background-color: #7F1D3F;
 }
 
 .confirmedIcon,
 .unclearIcon,
 .missingIcon {
-  color: #a5b4fc;
+  color: #9F4562;
 }
 
 .summary {

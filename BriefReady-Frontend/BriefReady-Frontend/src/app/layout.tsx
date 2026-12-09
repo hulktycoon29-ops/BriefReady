@@ -48,7 +48,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
           aria-hidden="true"
         >
-          <Antigravity opacity={0.45} />
+          <Antigravity
+            colors={["#7F1D3F", "#9F4562", "#E9A3B8"]}
+            lightMode={true}
+            opacity={0.32}
+          />
         </div>
         <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
       </body>

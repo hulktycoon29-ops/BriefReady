@@ -1,11 +1,40 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
-.page{min-height:100vh;display:flex;flex-direction:column;position:relative;isolation:isolate}
-.page:before{content:"";position:absolute;width:650px;height:650px;top:-320px;left:calc(50% - 325px);border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.2),rgba(6,182,212,.08) 42%,transparent 70%);filter:blur(20px);z-index:-1;animation:auroraDrift 14s ease-in-out infinite}
-.main{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:5.3rem 1.5rem 5rem;display:flex;flex-direction:column;gap:2.6rem}
-.hero{text-align:center;max-width:790px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:1.2rem;animation:heroIn .7s ease both}
-@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#c4b5fd;background:rgba(99,102,241,.12);border:1px solid rgba(129,140,248,.3);padding:.48rem .95rem;border-radius:999px;box-shadow:0 0 28px rgba(99,102,241,.12)}
-.heading{font-size:clamp(2.65rem,6vw,4.65rem);font-weight:800;line-height:1.04;letter-spacing:-.055em;color:#f8fafc;max-width:850px}
-.heading:after{content:"";display:block;width:100px;height:4px;border-radius:5px;margin:1.25rem auto 0;background:linear-gradient(90deg,#3b82f6,#a855f7,#06b6d4)}
-.description{font-size:1.08rem;line-height:1.8;color:#aab7d0;max-width:700px}
-@media(max-width:640px){.main{padding:3.1rem 1rem 3.5rem;gap:2rem}.heading{font-size:clamp(2.35rem,11vw,3.3rem)}.description{font-size:.96rem}}
+.main {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 3.25rem 1.5rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.hero {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.heading {
+  font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #24131A;
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: #806B74;
+  font-weight: 500;
+}

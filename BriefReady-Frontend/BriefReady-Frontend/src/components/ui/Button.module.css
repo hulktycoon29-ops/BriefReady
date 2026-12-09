@@ -17,14 +17,16 @@
   justify-content: center;
   gap: 0.55rem;
   border-radius: 12px;
-  font-weight: 750;
+  font-weight: 700;
   line-height: 1.25;
   cursor: pointer;
-  border: 3.5px solid transparent;
+  border: 2.5px solid transparent;
   background-clip: padding-box, border-box;
   background-origin: padding-box, border-box;
-  animation: movingBorderSpin 3s linear infinite;
-  transition: box-shadow 0.2s, transform 0.2s, opacity 0.2s;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  animation: movingBorderSpin 3.5s linear infinite;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
 }
 
 .md {
@@ -38,7 +40,7 @@
 }
 
 .button:focus-visible {
-  outline: 2px solid #a5b4fc;
+  outline: 2px solid #7F1D3F;
   outline-offset: 3px;
 }
 
@@ -52,65 +54,61 @@
 }
 
 .primary {
-  color: #fff;
+  color: #FFFFFF;
   background-image:
-    linear-gradient(105deg, #3b82f6 0%, #6366f1 48%, #9333ea 100%),
+    linear-gradient(120deg, #7F1D3F 0%, #9F4562 100%),
     conic-gradient(
       from var(--moving-border-angle),
-      rgba(15, 23, 42, 0.35) 0deg,
-      #06b6d4 55deg,
-      #22c55e 110deg,
-      #f59e0b 160deg,
-      rgba(15, 23, 42, 0.35) 210deg,
-      rgba(15, 23, 42, 0.35) 360deg
+      rgba(240, 220, 227, 0.45) 0deg,
+      #E9A3B8 60deg,
+      #FFF9FA 120deg,
+      rgba(240, 220, 227, 0.45) 180deg,
+      rgba(240, 220, 227, 0.45) 360deg
     );
-  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 8px 24px rgba(127, 29, 63, 0.26);
 }
 
 .primary:hover:not(:disabled) {
   background-image:
-    linear-gradient(105deg, #5595ff, #7779ff, #a855f7),
+    linear-gradient(120deg, #9F4562 0%, #7F1D3F 100%),
     conic-gradient(
       from var(--moving-border-angle),
-      rgba(15, 23, 42, 0.4) 0deg,
-      #22d3ee 55deg,
-      #4ade80 110deg,
-      #fbbf24 160deg,
-      rgba(15, 23, 42, 0.4) 210deg,
-      rgba(15, 23, 42, 0.4) 360deg
+      rgba(233, 163, 184, 0.6) 0deg,
+      #FFF9FA 60deg,
+      #E9A3B8 120deg,
+      rgba(233, 163, 184, 0.6) 180deg,
+      rgba(233, 163, 184, 0.6) 360deg
     );
-  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.45);
+  box-shadow: 0 12px 30px rgba(127, 29, 63, 0.34);
   transform: translateY(-1px);
 }
 
 .secondary {
-  color: #e2e8f0;
+  color: #24131A;
   background-image:
-    linear-gradient(#111a2e, #111a2e),
+    linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 241, 245, 0.78)),
     conic-gradient(
       from var(--moving-border-angle),
-      rgba(148, 163, 184, 0.2) 0deg,
-      #06b6d4 60deg,
-      #22c55e 120deg,
-      #f59e0b 170deg,
-      rgba(148, 163, 184, 0.2) 220deg,
-      rgba(148, 163, 184, 0.2) 360deg
+      rgba(240, 220, 227, 0.85) 0deg,
+      #E9A3B8 70deg,
+      #7F1D3F 135deg,
+      rgba(240, 220, 227, 0.85) 200deg,
+      rgba(240, 220, 227, 0.85) 360deg
     );
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 4px 16px rgba(127, 29, 63, 0.08);
 }
 
 .secondary:hover:not(:disabled) {
   background-image:
-    linear-gradient(#18243d, #18243d),
+    linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 241, 245, 0.92)),
     conic-gradient(
       from var(--moving-border-angle),
-      rgba(148, 163, 184, 0.3) 0deg,
-      #22d3ee 60deg,
-      #4ade80 120deg,
-      #fbbf24 170deg,
-      rgba(148, 163, 184, 0.3) 220deg,
-      rgba(148, 163, 184, 0.3) 360deg
+      rgba(233, 163, 184, 0.9) 0deg,
+      #9F4562 70deg,
+      #7F1D3F 135deg,
+      rgba(233, 163, 184, 0.9) 200deg,
+      rgba(233, 163, 184, 0.9) 360deg
     );
-  box-shadow: 0 8px 22px rgba(99, 102, 241, 0.24);
+  box-shadow: 0 8px 22px rgba(127, 29, 63, 0.14);
   transform: translateY(-1px);
 }
