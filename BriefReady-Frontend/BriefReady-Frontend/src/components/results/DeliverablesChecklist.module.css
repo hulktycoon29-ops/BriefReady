@@ -97,7 +97,8 @@
   color: #806B74;
 }
 
-.itemRight {
+.itemRight,
+.itemMeta {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
