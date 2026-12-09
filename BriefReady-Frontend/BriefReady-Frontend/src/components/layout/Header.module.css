@@ -103,3 +103,36 @@
     display: none;
   }
 }
+
+:global(:root[data-theme="midnight"]) .header {
+  background: rgba(8, 13, 26, 0.85);
+  border-bottom-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+:global(:root[data-theme="midnight"]) .logoMark {
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 55%, #9333ea 100%);
+  border-color: rgba(129, 140, 248, 0.5);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.45);
+}
+
+:global(:root[data-theme="midnight"]) .navLink {
+  color: #c1cbe0;
+}
+
+:global(:root[data-theme="midnight"]) .navLink:hover {
+  color: #f8fafc;
+  background: rgba(99, 102, 241, 0.16);
+}
+
+:global(:root[data-theme="midnight"]) .badge,
+:global(:root[data-theme="midnight"]) .themeBtn {
+  background: rgba(99, 102, 241, 0.14);
+  border-color: rgba(129, 140, 248, 0.35);
+  color: #e0e7ff;
+}
+
+:global(:root[data-theme="midnight"]) .themeBtn:hover {
+  background: rgba(99, 102, 241, 0.28);
+  border-color: rgba(165, 180, 252, 0.7);
+}
