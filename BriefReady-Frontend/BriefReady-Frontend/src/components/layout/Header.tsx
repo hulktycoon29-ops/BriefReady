@@ -89,16 +89,11 @@ export function Header({
             }
           >
             {theme === "burgundy" ? (
-              <>
-                <Moon size={14} aria-hidden="true" />
-                <span>Midnight</span>
-              </>
+              <Moon size={14} aria-hidden="true" />
             ) : (
-              <>
-                <Sun size={14} aria-hidden="true" />
-                <span>Burgundy</span>
-              </>
+              <Sun size={14} aria-hidden="true" />
             )}
+            <span>Change Theme</span>
           </button>
           <span className={styles.badge}>
             <Sparkles size={13} aria-hidden="true" />
