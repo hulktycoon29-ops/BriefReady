@@ -29,12 +29,12 @@
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
-  color: #24131A;
+  color: var(--text-primary);
 }
 
 .description {
   font-size: 1rem;
   line-height: 1.68;
-  color: #806B74;
+  color: var(--text-secondary);
   font-weight: 500;
 }

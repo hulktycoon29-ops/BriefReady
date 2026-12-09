@@ -30,15 +30,13 @@
 }
 
 .card {
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--bg-surface);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-glass);
   border-radius: var(--radius-lg);
   padding: 1.25rem;
-  box-shadow:
-    0 12px 32px rgba(127, 29, 63, 0.08),
-    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
@@ -78,21 +76,21 @@
 .confirmedPill,
 .unclearPill,
 .missingPill {
-  background: rgba(127, 29, 63, 0.1);
-  border-color: rgba(127, 29, 63, 0.28);
-  color: #7F1D3F;
+  background: var(--bg-accent-soft);
+  border-color: var(--border-strong);
+  color: var(--color-accent);
 }
 
 .confirmedDot,
 .unclearDot,
 .missingDot {
-  background-color: #7F1D3F;
+  background-color: var(--color-accent);
 }
 
 .confirmedIcon,
 .unclearIcon,
 .missingIcon {
-  color: #9F4562;
+  color: var(--color-accent-strong);
 }
 
 .summary {
