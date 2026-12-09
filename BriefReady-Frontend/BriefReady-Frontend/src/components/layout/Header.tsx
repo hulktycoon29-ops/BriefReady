@@ -65,18 +65,20 @@ export function Header({
           <span>BriefReady</span>
         </Link>
 
-        <nav className={styles.nav} aria-label="Primary">
-          {navItems.map((item) =>
-            item.href.startsWith("/") ? (
-              <Link key={item.href} href={item.href} className={styles.navLink}>
-                {item.label}
-              </Link>
-            ) : (
-              <a key={item.href} href={item.href} className={styles.navLink}>
-                {item.label}
-              </a>
-            )
-          )}
+        <div className={styles.rightControls}>
+          <nav className={styles.nav} aria-label="Primary">
+            {navItems.map((item) =>
+              item.href.startsWith("/") ? (
+                <Link key={item.href} href={item.href} className={styles.navLink}>
+                  {item.label}
+                </Link>
+              ) : (
+                <a key={item.href} href={item.href} className={styles.navLink}>
+                  {item.label}
+                </a>
+              )
+            )}
+          </nav>
           <button
             type="button"
             onClick={toggleTheme}
@@ -99,7 +101,7 @@ export function Header({
             <Sparkles size={13} aria-hidden="true" />
             <span>{badgeLabel}</span>
           </span>
-        </nav>
+        </div>
       </div>
     </header>
   );
