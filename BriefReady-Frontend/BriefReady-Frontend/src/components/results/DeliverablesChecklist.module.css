@@ -1,12 +1,10 @@
 .card {
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--bg-surface);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-glass);
   border-radius: 18px;
-  box-shadow:
-    0 14px 36px rgba(127, 29, 63, 0.08),
-    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  box-shadow: var(--shadow-md);
   padding: 1.4rem;
   display: flex;
   flex-direction: column;
@@ -30,20 +28,20 @@
 .title {
   font-size: 1.1rem;
   font-weight: 750;
-  color: #24131A;
+  color: var(--text-primary);
 }
 
 .subtitle {
   font-size: 0.84rem;
-  color: #806B74;
+  color: var(--text-secondary);
 }
 
 .progressPill {
   font-size: 0.76rem;
   font-weight: 700;
-  color: #7F1D3F;
-  background: #FFF1F5;
-  border: 1px solid #F0DCE3;
+  color: var(--color-accent);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
   padding: 0.28rem 0.7rem;
   border-radius: 999px;
 }
@@ -61,8 +59,8 @@
   gap: 0.75rem;
   padding: 0.75rem 0.9rem;
   border-radius: 12px;
-  background: rgba(255, 249, 250, 0.78);
-  border: 1px solid #F0DCE3;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -89,7 +87,7 @@
 
 .label {
   font-size: 0.88rem;
-  color: #24131A;
+  color: var(--text-primary);
   font-weight: 600;
   cursor: pointer;
 }
@@ -147,9 +145,9 @@
   flex: 1;
   padding: 0.62rem 0.85rem;
   border-radius: 10px;
-  border: 1.5px solid #F0DCE3;
-  background: rgba(255, 255, 255, 0.72);
-  color: #24131A;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
   font-size: 0.86rem;
 }
 

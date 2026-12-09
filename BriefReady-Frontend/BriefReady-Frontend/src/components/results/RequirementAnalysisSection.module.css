@@ -13,12 +13,12 @@
 .heading {
   font-size: 1.2rem;
   font-weight: 750;
-  color: #24131A;
+  color: var(--text-primary);
 }
 
 .subheading {
   font-size: 0.9rem;
-  color: #806B74;
+  color: var(--text-secondary);
 }
 
 .summaryGrid {
@@ -29,14 +29,12 @@
 
 .summaryCard,
 .bucket {
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--bg-surface);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-glass);
   border-radius: 18px;
-  box-shadow:
-    0 12px 32px rgba(127, 29, 63, 0.08),
-    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  box-shadow: var(--shadow-md);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -66,12 +64,12 @@
   font-size: 2.2rem;
   font-weight: 800;
   line-height: 1;
-  color: #24131A;
+  color: var(--text-primary);
 }
 
 .summaryCaption {
   font-size: 0.8rem;
-  color: #806B74;
+  color: var(--text-secondary);
 }
 
 .pill {
@@ -146,15 +144,15 @@
 .bucketTitle {
   font-size: 1rem;
   font-weight: 750;
-  color: #24131A;
+  color: var(--text-primary);
 }
 
 .bucketCount {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #7F1D3F;
-  background: #FFF1F5;
-  border: 1px solid #F0DCE3;
+  color: var(--color-accent);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
 }
@@ -166,8 +164,8 @@
 }
 
 .itemCard {
-  background: rgba(255, 249, 250, 0.75);
-  border: 1px solid #F0DCE3;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 0.85rem 1rem;
   display: flex;
@@ -178,19 +176,19 @@
 .itemTitle {
   font-size: 0.92rem;
   font-weight: 700;
-  color: #24131A;
+  color: var(--text-primary);
 }
 
 .quote {
   font-size: 0.84rem;
-  color: #7F1D3F;
+  color: var(--color-accent);
   font-style: italic;
 }
 
 .metaText,
 .reasonText {
   font-size: 0.82rem;
-  color: #806B74;
+  color: var(--text-secondary);
   line-height: 1.5;
 }
 

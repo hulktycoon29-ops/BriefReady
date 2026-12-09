@@ -1,12 +1,10 @@
 .card {
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--bg-surface);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-glass);
   border-radius: 18px;
-  box-shadow:
-    0 14px 36px rgba(127, 29, 63, 0.08),
-    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  box-shadow: var(--shadow-md);
   padding: 1.4rem;
   display: flex;
   flex-direction: column;
@@ -30,12 +28,12 @@
 .title {
   font-size: 1.1rem;
   font-weight: 750;
-  color: #24131A;
+  color: var(--text-primary);
 }
 
 .subtitle {
   font-size: 0.84rem;
-  color: #806B74;
+  color: var(--text-secondary);
 }
 
 .actions {
@@ -67,7 +65,7 @@
 .fieldLabel {
   font-size: 0.8rem;
   font-weight: 700;
-  color: #24131A;
+  color: var(--text-primary);
 }
 
 .editedBadge {
@@ -95,9 +93,9 @@
   width: 100%;
   padding: 0.65rem 0.85rem;
   border-radius: 10px;
-  border: 1.5px solid #F0DCE3;
-  background: rgba(255, 255, 255, 0.68);
-  color: #24131A;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
   font-size: 0.88rem;
   line-height: 1.5;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
