@@ -1,0 +1,6 @@
+.card{position:relative;border-radius:24px;background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .3s ease;overflow:hidden;height:100%}
+.card:hover{box-shadow:0 28px 60px rgba(127,29,63,.2),inset 0 1px 0 rgba(255,255,255,.9)}
+.glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(233,163,184,.38),transparent 60%)}
+.card:hover .glare{opacity:1}
+.inner{position:relative;padding:2.2rem;height:100%;display:flex;flex-direction:column;gap:1.1rem;transform:translateZ(18px)}
+@media(prefers-reduced-motion:reduce){.card{transform:none}.inner{transform:none}}

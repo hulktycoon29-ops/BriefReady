@@ -1,0 +1,139 @@
+.section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.heading {
+  font-family: var(--font-dm-serif), serif;
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: #190b12;
+}
+
+.subheading {
+  font-size: 1.18rem;
+  color: #3b1b28;
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.8rem;
+}
+
+.card {
+  background: linear-gradient(145deg, rgba(255, 241, 245, 0.96), rgba(246, 214, 224, 0.9));
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 5px solid rgba(127, 29, 63, 0.32);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem;
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: 9999px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.dot {
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 9999px;
+}
+
+.confirmedPill {
+  background-color: #5c1330;
+  border-color: #7f1d3f;
+  color: #fff9fa;
+}
+
+.confirmedDot {
+  background-color: #f6dce4;
+}
+
+.confirmedIcon {
+  color: var(--green-text);
+}
+
+.unclearPill {
+  background-color: #5c1330;
+  border-color: #7f1d3f;
+  color: #fff9fa;
+}
+
+.unclearDot {
+  background-color: #f6dce4;
+}
+
+.unclearIcon {
+  color: var(--amber-text);
+}
+
+.missingPill {
+  background-color: #5c1330;
+  border-color: #7f1d3f;
+  color: #fff9fa;
+}
+
+.missingDot {
+  background-color: #f6dce4;
+}
+
+.missingIcon {
+  color: var(--red-text);
+}
+
+.summary {
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: #24131a;
+  font-weight: 500;
+}
+
+.example {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border-subtle);
+  font-size: 1rem;
+  color: #4a2534;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

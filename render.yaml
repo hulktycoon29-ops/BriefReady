@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: briefready-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r BriefReady-Backend/requirements.txt
+    startCommand: cd BriefReady-Backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: ENFORCE_HTTPS
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: AI_PROJECT_DIR
+        value: ../BriefReady-AI/BriefReady-AI/BriefReady-AI
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://briefready-frontend.onrender.com
+
+  - type: web
+    name: briefready-frontend
+    runtime: node
+    plan: free
+    rootDir: BriefReady-Frontend/BriefReady-Frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm run start -- -p $PORT
+    envVars:
+      - key: BACKEND_INTERNAL_URL
+        value: https://briefready-backend.onrender.com

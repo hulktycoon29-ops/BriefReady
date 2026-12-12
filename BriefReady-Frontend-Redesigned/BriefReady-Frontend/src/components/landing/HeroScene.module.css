@@ -1,0 +1,33 @@
+.hero{position:relative;isolation:isolate;min-height:max(100svh,640px);display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 55% 45%,#8e2749,#4a1128 55%,#190b12);perspective:1100px;--px:0;--py:0}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(to bottom,rgba(255,249,250,0),#fff9fa);z-index:4;pointer-events:none}
+.canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+.shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(25,11,18,.6),transparent 24%),radial-gradient(ellipse 60% 42% at 50% 74%,rgba(25,11,18,.62),transparent 72%),radial-gradient(ellipse at center,transparent 55%,rgba(25,11,18,.5))}
+.content{position:relative;z-index:3;width:100%;max-width:1080px;padding:4rem 1.5rem 7rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.6rem;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff1f5;padding:.46rem .95rem;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.heading{text-wrap:balance;font-family:var(--font-dm-serif),serif;font-weight:400;font-size:clamp(2.8rem,6.5vw,5.3rem);line-height:1.06;letter-spacing:-.015em;color:#fff9fa;text-shadow:0 4px 30px rgba(25,11,18,.55);max-width:15em}
+.description{font-size:clamp(1.15rem,1.8vw,1.38rem);line-height:1.7;color:#f6dce4;max-width:48rem;text-shadow:0 2px 14px rgba(25,11,18,.6)}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:.4rem}
+.primaryBtn,.ghostBtn{display:inline-flex;align-items:center;gap:.65rem;padding:1.15rem 2.1rem;border-radius:999px;font-weight:700;font-size:1.15rem;transition:transform .2s,box-shadow .2s,background .2s}
+.primaryBtn{background:#fff9fa;color:#7f1d3f;box-shadow:0 12px 34px rgba(25,11,18,.4)}
+.primaryBtn:hover{transform:translateY(-2px);background:#fff;box-shadow:0 16px 40px rgba(25,11,18,.5)}
+.ghostBtn{color:#fff9fa;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.ghostBtn:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.primaryBtn:focus-visible,.ghostBtn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+.floaters{position:absolute;inset:0;z-index:2;pointer-events:none;transform-style:preserve-3d}
+.floater{position:absolute;transform-style:preserve-3d;transition:transform .35s ease-out;transform:translate3d(calc(var(--px) * var(--d) * 1px),calc(var(--py) * var(--d) * 1px),var(--z)) rotateX(calc(var(--py) * -9deg)) rotateY(calc(var(--px) * 12deg + var(--ry)))}
+.f1{left:7%;top:24%;--d:-26;--z:60px;--ry:14deg}
+.f2{right:7%;top:20%;--d:-38;--z:90px;--ry:-14deg}
+.f3{right:12%;top:46%;--d:-18;--z:30px;--ry:-10deg}
+.glassChip{display:flex;align-items:center;gap:.7rem;padding:.8rem 1.05rem .8rem .85rem;border-radius:18px;color:#fff9fa;background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 22px 50px rgba(25,11,18,.4),inset 0 1px rgba(255,255,255,.5);animation:bob 6s ease-in-out infinite}
+.f2 .glassChip{animation-delay:-2s}.f3 .glassChip{animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.glassChip strong{display:block;font-size:.9rem}
+.glassChip small{display:block;font-size:.76rem;color:#f6dce4}
+.chipIcon{width:2rem;height:2rem;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;color:#fff}
+.ok{background:#1f9d62}.warn{background:#d98a14}.miss{background:#c8304d}
+
+@media(max-width:1020px){.floaters{display:none}}
+@media(max-width:640px){.content{padding:6.5rem 1.1rem 8rem}.actions{width:100%}.primaryBtn,.ghostBtn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.content{animation:none}.glassChip{animation:none}.floater{transition:none;transform:none}}

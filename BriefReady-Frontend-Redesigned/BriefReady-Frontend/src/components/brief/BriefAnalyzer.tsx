@@ -1,0 +1,189 @@
+"use client";
+
+import { useId, useState } from "react";
+import { useRouter } from "next/navigation";
+import { AlertCircle, CheckCircle2, Loader2, RotateCcw, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { SAMPLE_REQUESTS } from "@/data/briefContent";
+import { analyzeProjectRequest } from "@/lib/briefApi";
+import type { SampleRequest } from "@/types/brief";
+import { SampleRequestList } from "./SampleRequestList";
+import styles from "./BriefAnalyzer.module.css";
+
+const MIN_CHARACTERS = 20;
+const MAX_CHARACTERS = 5000;
+const ANALYSIS_STORAGE_KEY = "briefready_latest_analysis";
+
+export function BriefAnalyzer() {
+  const router = useRouter();
+  const textareaId = useId();
+
+  const [requestText, setRequestText] = useState("");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [analysisReadyNotice, setAnalysisReadyNotice] = useState<string | null>(null);
+
+  const characterCount = requestText.length;
+  const trimmedLength = requestText.trim().length;
+  const activeSample =
+    SAMPLE_REQUESTS.find((sample) => sample.text === requestText)?.id ?? null;
+
+  function handleTextChange(value: string) {
+    setRequestText(value);
+    if (errorMessage) {
+      setErrorMessage(null);
+    }
+    if (analysisReadyNotice) {
+      setAnalysisReadyNotice(null);
+    }
+  }
+
+  function handleSelectSample(sample: SampleRequest) {
+    setRequestText(sample.text);
+    setErrorMessage(null);
+    setAnalysisReadyNotice(null);
+  }
+
+  function handleClear() {
+    setRequestText("");
+    setErrorMessage(null);
+    setAnalysisReadyNotice(null);
+  }
+
+  async function handleAnalyze() {
+    if (trimmedLength === 0) {
+      setErrorMessage("Please paste a client project request or choose a sample below.");
+      setAnalysisReadyNotice(null);
+      return;
+    }
+
+    if (trimmedLength < MIN_CHARACTERS) {
+      setErrorMessage(
+        `Please enter at least ${MIN_CHARACTERS} characters so BriefReady has enough detail to analyze.`
+      );
+      setAnalysisReadyNotice(null);
+      return;
+    }
+
+    setErrorMessage(null);
+    setAnalysisReadyNotice(null);
+    setIsAnalyzing(true);
+
+    try {
+      const analysis = await analyzeProjectRequest(requestText);
+      sessionStorage.setItem(
+        ANALYSIS_STORAGE_KEY,
+        JSON.stringify({
+          originalRequest: requestText.trim(),
+          analysis,
+        })
+      );
+      router.push("/results");
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Unable to analyze the request right now. Please try again.";
+      setErrorMessage(message);
+    } finally {
+      setIsAnalyzing(false);
+    }
+  }
+
+  return (
+    <section className={styles.card} aria-label="Project brief analyzer">
+      <div className={styles.textareaGroup}>
+        <div className={styles.labelRow}>
+          <label htmlFor={textareaId} className={styles.label}>
+            Client project request
+          </label>
+          {characterCount > 0 && (
+            <button
+              type="button"
+              className={styles.clearButton}
+              onClick={handleClear}
+              disabled={isAnalyzing}
+            >
+              <RotateCcw size={13} aria-hidden="true" />
+              <span>Clear</span>
+            </button>
+          )}
+        </div>
+
+        <textarea
+          id={textareaId}
+          className={`${styles.textarea} ${errorMessage ? styles.textareaError : ""}`.trim()}
+          placeholder="Paste a client email, Slack thread, or meeting notes here... (e.g. goals, deliverables, timeline, budget)"
+          value={requestText}
+          onChange={(e) => handleTextChange(e.target.value)}
+          maxLength={MAX_CHARACTERS}
+          disabled={isAnalyzing}
+          aria-invalid={Boolean(errorMessage)}
+        />
+
+        <div className={styles.metaRow}>
+          <span className={styles.hintText}>
+            Minimum {MIN_CHARACTERS} characters for an accurate brief breakdown
+          </span>
+          <span
+            className={`${styles.charCounter} ${
+              trimmedLength >= MIN_CHARACTERS ? styles.charCounterReady : ""
+            }`.trim()}
+            aria-live="polite"
+          >
+            {characterCount.toLocaleString()} / {MAX_CHARACTERS.toLocaleString()} characters
+          </span>
+        </div>
+      </div>
+
+      {errorMessage && (
+        <div className={styles.errorBox} role="alert">
+          <AlertCircle size={17} aria-hidden="true" />
+          <span>{errorMessage}</span>
+        </div>
+      )}
+
+      {analysisReadyNotice && (
+        <div className={styles.statusBox} role="status">
+          <CheckCircle2 size={18} className={styles.statusIcon} aria-hidden="true" />
+          <span>{analysisReadyNotice}</span>
+        </div>
+      )}
+
+      {isAnalyzing && (
+        <div className={styles.analysisLoading} role="status" aria-live="polite">
+          <span className={styles.loadingOrb} aria-hidden="true" />
+          <div className={styles.loadingCopy}>
+            <strong>BriefReady is analyzing your project</strong>
+            <span>Reviewing the description and identifying requirements. This can take a few moments.</span>
+          </div>
+          <span className={styles.loadingTrack} aria-hidden="true"><span /></span>
+        </div>
+      )}
+
+      <div className={styles.footer}>
+        <span className={styles.footerNote}>
+          No account needed. Paste your text and inspect gaps in seconds.
+        </span>
+        <Button
+          variant="primary"
+          isLoading={isAnalyzing}
+          onClick={handleAnalyze}
+          className={styles.analyzeBtn}
+        >
+          {isAnalyzing ? (
+            <>
+              <Loader2 size={17} className={styles.spinner} aria-hidden="true" />
+              <span>Analyzing Request...</span>
+            </>
+          ) : (
+            <>
+              <Sparkles size={17} aria-hidden="true" />
+              <span>Analyze Request</span>
+            </>
+          )}
+        </Button>
+      </div>
+    </section>
+  );
+}

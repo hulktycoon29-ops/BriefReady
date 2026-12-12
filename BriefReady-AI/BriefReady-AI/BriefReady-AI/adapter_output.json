@@ -1,0 +1,193 @@
+{
+  "requestText": "Build a modern website quickly.",
+  "domain": "Web Development",
+  "subdomain": null,
+  "domainConfidence": 0.63,
+  "requirements": [
+    {
+      "id": "r1",
+      "item": "website",
+      "status": "confirmed",
+      "quote": "Build a modern website quickly.",
+      "quoteStart": 0,
+      "quoteEnd": 31,
+      "quoteVerified": true
+    },
+    {
+      "id": "r2",
+      "item": "modern website design",
+      "status": "unclear",
+      "quote": "modern",
+      "quoteStart": 8,
+      "quoteEnd": 14,
+      "quoteVerified": true
+    },
+    {
+      "id": "r3",
+      "item": "quick delivery",
+      "status": "unclear",
+      "quote": "quickly",
+      "quoteStart": 23,
+      "quoteEnd": 30,
+      "quoteVerified": true
+    },
+    {
+      "id": "r4",
+      "item": "project budget",
+      "status": "missing",
+      "quote": null,
+      "quoteStart": null,
+      "quoteEnd": null,
+      "quoteVerified": false
+    },
+    {
+      "id": "r5",
+      "item": "specific launch date",
+      "status": "missing",
+      "quote": null,
+      "quoteStart": null,
+      "quoteEnd": null,
+      "quoteVerified": false
+    },
+    {
+      "id": "r6",
+      "item": "desired features and functionality",
+      "status": "missing",
+      "quote": null,
+      "quoteStart": null,
+      "quoteEnd": null,
+      "quoteVerified": false
+    },
+    {
+      "id": "r7",
+      "item": "content provision",
+      "status": "missing",
+      "quote": null,
+      "quoteStart": null,
+      "quoteEnd": null,
+      "quoteVerified": false
+    },
+    {
+      "id": "r8",
+      "item": "hosting and domain details",
+      "status": "missing",
+      "quote": null,
+      "quoteStart": null,
+      "quoteEnd": null,
+      "quoteVerified": false
+    }
+  ],
+  "brief": {
+    "project": "Website",
+    "fields": [
+      {
+        "label": "Project type",
+        "value": "Web Development"
+      },
+      {
+        "label": "Website",
+        "value": "Build a modern website quickly."
+      },
+      {
+        "label": "Modern website design",
+        "value": "To be confirmed"
+      },
+      {
+        "label": "Quick delivery",
+        "value": "To be confirmed"
+      },
+      {
+        "label": "Project budget",
+        "value": "To be confirmed"
+      },
+      {
+        "label": "Specific launch date",
+        "value": "To be confirmed"
+      },
+      {
+        "label": "Desired features and functionality",
+        "value": "To be confirmed"
+      },
+      {
+        "label": "Content provision",
+        "value": "To be confirmed"
+      },
+      {
+        "label": "Hosting and domain details",
+        "value": "To be confirmed"
+      }
+    ]
+  },
+  "deliverables": [
+    {
+      "id": "d1",
+      "label": "Website Development",
+      "status": "confirmed"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "text": "What is your expected project budget?",
+      "priority": 1,
+      "relatedTo": "r4"
+    },
+    {
+      "id": "q2",
+      "text": "When would you like the website to be launched?",
+      "priority": 2,
+      "relatedTo": "r5"
+    },
+    {
+      "id": "q3",
+      "text": "What core features or functionality do you need on the website?",
+      "priority": 3,
+      "relatedTo": "r6"
+    },
+    {
+      "id": "q4",
+      "text": "Who will provide the website content (text, images, videos), and do you need assistance creating it?",
+      "priority": 4,
+      "relatedTo": "r7"
+    },
+    {
+      "id": "q5",
+      "text": "Do you already have a domain name and hosting provider, or would you like recommendations?",
+      "priority": 5,
+      "relatedTo": "r8"
+    },
+    {
+      "id": "q6",
+      "text": "Can you describe the look and feel you consider modern, and share any website examples you like?",
+      "priority": 6,
+      "relatedTo": "r2"
+    }
+  ],
+  "suggestedDeliverables": [
+    {
+      "label": "Design Consultation",
+      "description": "Provide a consultation session to define the modern look and feel, including style guides and example websites."
+    },
+    {
+      "label": "Hosting and Domain Setup",
+      "description": "Assist in selecting and configuring hosting and domain for the website deployment."
+    }
+  ],
+  "projectStatus": "needs_clarification",
+  "counts": {
+    "confirmed": 1,
+    "unclear": 2,
+    "missing": 5
+  },
+  "warnings": [],
+  "meta": {
+    "model": "openai/gpt-oss-120b",
+    "seconds": 28.4,
+    "steps": {
+      "extract": 3.3,
+      "gaps": 3.7,
+      "questions": 3.5,
+      "deliverables": 13.4
+    }
+  }
+}
