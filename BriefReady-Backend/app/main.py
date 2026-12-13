@@ -18,6 +18,13 @@ from .schemas import (
     HealthResponse,
     ProjectAnalysisResponse,
 )
+from .planning_schemas import (
+    PlanGenerateRequest,
+    ProjectPlan,
+    ScopeCheckRequest,
+    ScopeCheckResponse,
+)
+from .planning_service import check_scope_change, generate_project_plan
 from .security import (
     SecurityHeadersMiddleware,
     SlidingWindowRateLimiter,
@@ -262,6 +269,59 @@ def create_app(
         )
 
         return analysis
+
+    @app.post("/api/plan/generate", response_model=ProjectPlan)
+    async def generate_plan_endpoint(request: Request, body: PlanGenerateRequest) -> ProjectPlan:
+        """Generate a draft milestone/task plan from confirmed requirements."""
+        client_ip = get_client_ip(request)
+        allowed, _ = limiter.check(
+            f"plan:{client_ip}",
+            limit=cfg.rate_limit_analyze_per_minute,
+            window_seconds=60,
+        )
+        if not allowed:
+            return JSONResponse(
+                status_code=429,
+                content={"detail": "Too many requests. Please wait a minute and try again."},
+            )
+        try:
+            return generate_project_plan(body, cfg)
+        except Exception as exc:
+            logger.exception("Plan generation failed: %s", exc)
+            return JSONResponse(
+                status_code=503,
+                content={"detail": "Project planning service is currently unavailable."},
+            )
+
+    @app.post("/api/plan/scope-check", response_model=ScopeCheckResponse)
+    async def scope_check_endpoint(request: Request, body: ScopeCheckRequest) -> ScopeCheckResponse:
+        """Compare a new client request against the approved baseline scope."""
+        client_ip = get_client_ip(request)
+        allowed, _ = limiter.check(
+            f"scope:{client_ip}",
+            limit=cfg.rate_limit_reply_per_minute,
+            window_seconds=60,
+        )
+        if not allowed:
+            return JSONResponse(
+                status_code=429,
+                content={"detail": "Too many requests. Please wait a minute and try again."},
+            )
+        cleaned_req = sanitize_user_text(
+            body.newRequest,
+            min_chars=10,
+            max_chars=5000,
+            field_name="New client request",
+        )
+        sanitized_body = body.model_copy(update={"newRequest": cleaned_req})
+        try:
+            return check_scope_change(sanitized_body, cfg)
+        except Exception as exc:
+            logger.exception("Scope check failed: %s", exc)
+            return JSONResponse(
+                status_code=503,
+                content={"detail": "Scope comparison service is currently unavailable."},
+            )
 
     return app
 

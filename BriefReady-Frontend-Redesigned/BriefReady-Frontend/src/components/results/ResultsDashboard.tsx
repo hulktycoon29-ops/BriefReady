@@ -15,6 +15,7 @@ import { Header, type HeaderNavItem } from "@/components/layout/Header";
 import { ClarificationSystem } from "@/components/results/ClarificationSystem";
 import { DeliverablesChecklist } from "@/components/results/DeliverablesChecklist";
 import { EditableBriefCard } from "@/components/results/EditableBriefCard";
+import { ProjectPlanningSection } from "@/components/results/ProjectPlanningSection";
 import { RequirementAnalysisSection } from "@/components/results/RequirementAnalysisSection";
 import { analyzeClientReplies } from "@/lib/briefApi";
 import {
@@ -447,6 +448,12 @@ export function ResultsDashboard({
           apiError={errorBannerText}
           onSubmitAnswers={handleSubmitAnswers}
           onEditHistoryAnswer={handleEditHistoryAnswer}
+        />
+
+        <ProjectPlanningSection
+          analysis={analysis}
+          brief={brief}
+          deliverables={deliverables}
         />
       </main>
     </div>
