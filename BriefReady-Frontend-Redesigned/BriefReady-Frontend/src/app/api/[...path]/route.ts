@@ -4,7 +4,7 @@ const BACKEND_INTERNAL_URL = (
   process.env.BACKEND_INTERNAL_URL ?? "http://127.0.0.1:8000"
 ).replace(/\/+$/, "");
 
-const PROXY_TIMEOUT_MS = 120_000;
+const PROXY_TIMEOUT_MS = 180_000;
 
 async function proxyRequest(
   request: NextRequest,

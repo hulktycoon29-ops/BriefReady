@@ -175,7 +175,7 @@ def detect_and_normalize_language(
             model=settings.groq_model,
             messages=[
                 {"role": "system", "content": prompt},
-                {"role": "user", "content": text[:5000]},
+                {"role": "user", "content": text[:20000]},
             ],
             temperature=0.1,
             response_format={"type": "json_object"},

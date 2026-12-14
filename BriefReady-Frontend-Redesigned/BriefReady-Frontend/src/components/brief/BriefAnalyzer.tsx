@@ -12,7 +12,7 @@ import { SampleRequestList } from "./SampleRequestList";
 import styles from "./BriefAnalyzer.module.css";
 
 const MIN_CHARACTERS = 20;
-const MAX_CHARACTERS = 5000;
+const MAX_CHARACTERS = 20000;
 const ANALYSIS_STORAGE_KEY = "briefready_latest_analysis";
 
 export function BriefAnalyzer() {
