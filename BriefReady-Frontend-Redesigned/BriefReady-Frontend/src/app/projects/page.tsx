@@ -97,7 +97,7 @@ export default function ProjectsPage() {
           currentVersion: detail.currentVersion,
         })
       );
-      router.push("/results");
+      window.location.href = "/results";
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not open project.");
     }
