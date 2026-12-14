@@ -15,6 +15,8 @@ import { Button } from "@/components/ui/Button";
 import { checkScopeChange, generateProjectPlan } from "@/lib/planningApi";
 import {
   getHistoricalCalibration,
+  listProjectActuals,
+  listScopeDecisions,
   recordScopeDecision,
   saveProjectActuals,
   updateSavedProject,
@@ -36,6 +38,8 @@ import styles from "./ProjectPlanningSection.module.css";
 
 interface ProjectPlanningSectionProps {
   projectId?: string | null;
+  initialPlan?: ProjectPlan | null;
+  initialBaseline?: ProjectPlan | null;
   analysis: ProjectAnalysisResponse;
   brief: EditableBrief;
   deliverables: DeliverableItem[];
@@ -131,20 +135,26 @@ function recalculatePlan(plan: ProjectPlan, rateCfg: RateConfig): ProjectPlan {
 
 export function ProjectPlanningSection({
   projectId = null,
+  initialPlan = null,
+  initialBaseline = null,
   analysis,
   brief,
   deliverables,
 }: ProjectPlanningSectionProps) {
   const [calibration, setCalibration] = useState<HistoricalCalibration | null>(null);
-  const [requirementsConfirmed, setRequirementsConfirmed] = useState(false);
-  const [rateConfig, setRateConfig] = useState<RateConfig>({
-    rate: null,
-    unit: "hourly",
-    currency: "USD",
-  });
+  const [requirementsConfirmed, setRequirementsConfirmed] = useState(
+    Boolean(initialPlan || initialBaseline)
+  );
+  const [rateConfig, setRateConfig] = useState<RateConfig>(
+    initialPlan?.rateConfig ?? {
+      rate: null,
+      unit: "hourly",
+      currency: "USD",
+    }
+  );
 
-  const [plan, setPlan] = useState<ProjectPlan | null>(null);
-  const [baseline, setBaseline] = useState<ProjectPlan | null>(null);
+  const [plan, setPlan] = useState<ProjectPlan | null>(initialPlan);
+  const [baseline, setBaseline] = useState<ProjectPlan | null>(initialBaseline);
   const [hasEdits, setHasEdits] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [planError, setPlanError] = useState<string | null>(null);
@@ -168,16 +178,58 @@ export function ProjectPlanningSection({
     void getHistoricalCalibration(analysis.projectDomain || "General").then((cal) => {
       if (cal) setCalibration(cal);
     });
-    try {
-      const raw = localStorage.getItem(ACTUALS_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as ProjectActualRecord[];
-        if (Array.isArray(parsed)) setSavedActuals(parsed);
+    if (projectId) {
+      void listProjectActuals(projectId)
+        .then((rows) => {
+          setSavedActuals(
+            rows.map((r) => ({
+              id: r.id,
+              projectTitle: brief.projectOverview.slice(0, 80) || "Completed Project",
+              projectDomain: r.projectDomain,
+              estimatedMinHours: r.estimatedMinHours,
+              estimatedMaxHours: r.estimatedMaxHours,
+              actualHours: r.actualHours,
+              estimatedMinDays: r.estimatedMinDays,
+              estimatedMaxDays: r.estimatedMaxDays,
+              actualDays: r.actualDays,
+              currency: r.currency,
+              estimatedMinCost: r.estimatedMinCost,
+              estimatedMaxCost: r.estimatedMaxCost,
+              actualCost: r.actualCost,
+              scopeChanged: r.scopeChanged,
+              varianceReason: r.varianceReason,
+              completedAt: r.completedAt,
+            }))
+          );
+        })
+        .catch(() => {});
+      void listScopeDecisions(projectId)
+        .then((rows) => {
+          setScopeItems(
+            rows.map((d) => ({
+              id: d.id,
+              requestSnippet: d.requestSnippet,
+              classification: d.classification as ScopeChangeItem["classification"],
+              reason: d.reason,
+              likelyImpact: d.likelyImpact,
+              clarificationQuestions: [],
+              decision: d.decision as ScopeDecision,
+            }))
+          );
+        })
+        .catch(() => {});
+    } else {
+      try {
+        const raw = localStorage.getItem(ACTUALS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as ProjectActualRecord[];
+          if (Array.isArray(parsed)) setSavedActuals(parsed);
+        }
+      } catch {
+        // ignore storage errors
       }
-    } catch {
-      // ignore storage errors
     }
-  }, [analysis.projectDomain]);
+  }, [analysis.projectDomain, projectId, brief.projectOverview]);
 
   const confirmedList = useMemo(
     () => analysis.confirmed.map((c) => c.title),
@@ -206,6 +258,8 @@ export function ProjectPlanningSection({
         timeline: brief.timeline,
         constraints: [],
         rateConfig,
+        calibrationMultiplier: calibration?.available ? calibration.multiplier : 1.0,
+        calibrationSampleCount: calibration?.sampleCount ?? 0,
       });
       setPlan(generated);
       setHasEdits(false);

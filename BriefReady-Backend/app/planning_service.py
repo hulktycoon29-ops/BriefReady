@@ -209,9 +209,10 @@ def generate_project_plan(
     milestones: list[Milestone] = []
     for idx, rm in enumerate(raw_milestones):
         tasks: list[PlanTask] = []
+        cal_mult = req.calibrationMultiplier if req.calibrationSampleCount >= 2 else 1.0
         for rt in rm.get("tasks", []):
-            min_h = max(1.0, float(rt.get("minHours", 2.0)))
-            max_h = max(min_h, float(rt.get("maxHours", min_h * 1.5)))
+            min_h = max(1.0, float(rt.get("minHours", 2.0)) * cal_mult)
+            max_h = max(min_h, float(rt.get("maxHours", min_h * 1.5)) * cal_mult)
             conf: ConfidenceLevel = rt.get("confidence", "medium")
             if conf not in ("higher", "medium", "lower"):
                 conf = "medium"
@@ -258,6 +259,13 @@ def generate_project_plan(
     if plan_conf not in ("higher", "medium", "lower"):
         plan_conf = "medium"
 
+    cal_applied = req.calibrationSampleCount >= 2 and req.calibrationMultiplier != 1.0
+    cal_note = (
+        f"Calibrated using {req.calibrationSampleCount} completed project(s) ({req.calibrationMultiplier}x effort multiplier)."
+        if req.calibrationSampleCount >= 2
+        else "Standard estimation used (insufficient historical data)."
+    )
+
     now = _now_iso()
     return ProjectPlan(
         id=_new_id("plan"),
@@ -285,6 +293,8 @@ def generate_project_plan(
                 "Based on confirmed requirements; missing details widen the range.",
             )
         ),
+        calibrationApplied=cal_applied,
+        calibrationNote=cal_note,
         createdAt=now,
         updatedAt=now,
     )

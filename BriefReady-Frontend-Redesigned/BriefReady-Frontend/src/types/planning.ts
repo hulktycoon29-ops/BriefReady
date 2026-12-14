@@ -78,6 +78,8 @@ export interface ProjectPlan {
   assumptions: string[];
   confidence: ConfidenceLevel;
   confidenceReason: string;
+  calibrationApplied?: boolean;
+  calibrationNote?: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -90,6 +92,8 @@ export interface PlanGeneratePayload {
   timeline?: string;
   constraints?: string[];
   rateConfig: RateConfig;
+  calibrationMultiplier?: number;
+  calibrationSampleCount?: number;
 }
 
 export interface ScopeCheckPayload {

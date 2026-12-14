@@ -113,18 +113,28 @@ export function ResultsDashboard({
         analysis: initialAnalysis,
       };
     }
-    const stored = loadStoredAnalysis();
+    const stored = loadStoredAnalysis() as (ReturnType<typeof loadStoredAnalysis> & {
+      projectId?: string;
+      plan?: unknown;
+      baseline?: unknown;
+    }) | null;
     if (stored) {
       return {
         loaded: true,
+        projectId: stored.projectId ?? null,
         originalRequest: stored.originalRequest,
         analysis: stored.analysis,
+        plan: stored.plan ?? null,
+        baseline: stored.baseline ?? null,
       };
     }
     return {
       loaded: false,
+      projectId: null as string | null,
       originalRequest: "",
       analysis: EMPTY_ANALYSIS,
+      plan: null as unknown,
+      baseline: null as unknown,
     };
   });
 
@@ -148,7 +158,9 @@ export function ResultsDashboard({
   const [deliverables, setDeliverables] = useState<DeliverableItem[]>(() =>
     createInitialDeliverables(initialData.analysis.deliverables)
   );
-  const [savedProjectId, setSavedProjectId] = useState<string | null>(null);
+  const [savedProjectId, setSavedProjectId] = useState<string | null>(
+    () => ("projectId" in initialData ? initialData.projectId ?? null : null)
+  );
   const [shareUrl, setShareUrl] = useState<string | null>(null);
   const [workspaceMsg, setWorkspaceMsg] = useState<string | null>(null);
 
@@ -525,6 +537,8 @@ export function ResultsDashboard({
 
         <ProjectPlanningSection
           projectId={savedProjectId}
+          initialPlan={"plan" in initialData ? (initialData.plan as never) : null}
+          initialBaseline={"baseline" in initialData ? (initialData.baseline as never) : null}
           analysis={analysis}
           brief={brief}
           deliverables={deliverables}

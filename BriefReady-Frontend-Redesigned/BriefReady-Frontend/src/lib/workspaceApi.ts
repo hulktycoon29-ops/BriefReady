@@ -214,6 +214,50 @@ export async function saveProjectActuals(
   if (!res.ok) throw new Error(await parseErr(res, "Could not save actuals."));
 }
 
+export async function listProjectActuals(projectId: string) {
+  const res = await fetch(`/api/projects/${projectId}/actuals`, { credentials: "include" });
+  if (!res.ok) throw new Error(await parseErr(res, "Could not load project actuals."));
+  const data = (await res.json()) as {
+    actuals: Array<{
+      id: string;
+      projectDomain: string;
+      estimatedMinHours: number;
+      estimatedMaxHours: number;
+      actualHours: number;
+      estimatedMinDays: number;
+      estimatedMaxDays: number;
+      actualDays: number;
+      currency: string;
+      estimatedMinCost: number | null;
+      estimatedMaxCost: number | null;
+      actualCost: number | null;
+      scopeChanged: boolean;
+      varianceReason: string;
+      completedAt: string;
+    }>;
+  };
+  return data.actuals;
+}
+
+export async function listScopeDecisions(projectId: string) {
+  const res = await fetch(`/api/projects/${projectId}/scope-decisions`, {
+    credentials: "include",
+  });
+  if (!res.ok) throw new Error(await parseErr(res, "Could not load scope decisions."));
+  const data = (await res.json()) as {
+    decisions: Array<{
+      id: string;
+      requestSnippet: string;
+      classification: string;
+      reason: string;
+      likelyImpact: string;
+      decision: string;
+      decidedAt: string | null;
+    }>;
+  };
+  return data.decisions;
+}
+
 export async function recordScopeDecision(
   projectId: string,
   payload: {

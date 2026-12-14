@@ -368,6 +368,7 @@ def save_project_actual(
         variance_reason=body.varianceReason.strip(),
     )
     db.add(rec)
+    db.flush()
     db.commit()
     db.refresh(rec)
     return {
@@ -448,8 +449,54 @@ def record_scope_decision(
         decided_at=now,
     )
     db.add(rec)
+    db.flush()
 
     if body.decision == "accepted":
+        if proj.plan_json:
+            plan_data = json.loads(proj.plan_json)
+            milestones = plan_data.get("milestones", [])
+            new_task = {
+                "id": f"task_scope_{rec.id[:8]}",
+                "title": f"Scope Addition: {body.requestSnippet[:80]}",
+                "description": body.likelyImpact or body.reason or "Accepted scope change.",
+                "linkedRequirements": ["Accepted Scope Change"],
+                "completionCriteria": "Completed and verified against accepted change request.",
+                "dependencies": [],
+                "effort": {"minHours": 4.0, "maxHours": 8.0},
+                "duration": {"minDays": 0.7, "maxDays": 1.3},
+                "cost": {"minCost": None, "maxCost": None, "currency": plan_data.get("rateConfig", {}).get("currency", "USD"), "rateBasis": None, "note": None},
+                "assumptions": ["Added from accepted scope change"],
+                "confidence": "medium",
+                "isOptionalSuggestion": False,
+                "status": "pending",
+            }
+            if milestones:
+                milestones[-1].setdefault("tasks", []).append(new_task)
+            else:
+                milestones.append({
+                    "id": f"ms_scope_{rec.id[:8]}",
+                    "title": "Approved Scope Additions",
+                    "purpose": "Deliver accepted scope changes",
+                    "description": "Tasks added after baseline approval.",
+                    "order": 1,
+                    "dependencies": [],
+                    "tasks": [new_task],
+                    "effort": {"minHours": 4.0, "maxHours": 8.0},
+                    "duration": {"minDays": 0.7, "maxDays": 1.3},
+                    "cost": {"minCost": None, "maxCost": None, "currency": "USD", "rateBasis": None, "note": None},
+                    "assumptions": [],
+                    "risks": [],
+                    "status": "pending",
+                })
+            # Recalculate totals
+            tot_min_h = sum(t.get("effort", {}).get("minHours", 0) for m in milestones for t in m.get("tasks", []))
+            tot_max_h = sum(t.get("effort", {}).get("maxHours", 0) for m in milestones for t in m.get("tasks", []))
+            plan_data["totalEffort"] = {"minHours": round(tot_min_h, 1), "maxHours": round(tot_max_h, 1)}
+            plan_data["totalDuration"] = {"minDays": round(tot_min_h / 6.0, 1), "maxDays": round(tot_max_h / 6.0, 1)}
+            plan_data["version"] = int(plan_data.get("version", 1)) + 1
+            plan_data["updatedAt"] = now.isoformat()
+            proj.plan_json = json.dumps(plan_data)
+
         proj.current_version += 1
         db.add(
             ProjectVersion(

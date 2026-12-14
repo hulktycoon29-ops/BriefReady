@@ -102,6 +102,8 @@ class ProjectPlan(BaseModel):
     assumptions: list[str] = Field(default_factory=list)
     confidence: ConfidenceLevel = "medium"
     confidenceReason: str = ""
+    calibrationApplied: bool = False
+    calibrationNote: Optional[str] = None
     createdAt: str
     updatedAt: str
 
@@ -116,6 +118,8 @@ class PlanGenerateRequest(BaseModel):
     timeline: Optional[str] = None
     constraints: list[str] = Field(default_factory=list)
     rateConfig: RateConfig = Field(default_factory=RateConfig)
+    calibrationMultiplier: float = Field(default=1.0, ge=0.5, le=2.5)
+    calibrationSampleCount: int = Field(default=0, ge=0)
 
 
 class ScopeCheckRequest(BaseModel):
