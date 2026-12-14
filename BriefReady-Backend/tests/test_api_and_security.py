@@ -280,8 +280,8 @@ def test_input_validation_empty_short_max_length() -> None:
     assert r_short.status_code == 400
     assert r_short.json()["code"] == "input_too_short"
 
-    # Too long (> 5000 chars)
-    r_long = client.post("/api/analyze", headers=CSRF_HEADERS, json={"originalRequest": "a" * 5001})
+    # Too long (> 20000 chars)
+    r_long = client.post("/api/analyze", headers=CSRF_HEADERS, json={"originalRequest": "a" * 20001})
     assert r_long.status_code == 400
     assert r_long.json()["code"] == "input_too_long"
 
