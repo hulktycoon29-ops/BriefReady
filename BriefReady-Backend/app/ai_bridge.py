@@ -191,13 +191,23 @@ class AIBridge:
         return self._adapter.convert(text, domain, ext, gap, qs, dl=None, br=None)
 
     async def analyze_initial(self, cleaned_request: str) -> ProjectAnalysisResponse:
-        """Run fast initial project analysis via contract_adapter."""
-        return await self._execute_pipeline(
-            cleaned_request,
-            clarification_offset=None,
-            history=None,
-            use_fast_reply=True,
-        )
+        """Run fast initial project analysis via contract_adapter, with compact retry for long docs."""
+        try:
+            return await self._execute_pipeline(
+                cleaned_request,
+                clarification_offset=None,
+                history=None,
+                use_fast_reply=True,
+            )
+        except AIPipelineError as exc:
+            if exc.status_code == 502 and len(cleaned_request) > 4500:
+                return await self._execute_pipeline(
+                    cleaned_request[:4500],
+                    clarification_offset=None,
+                    history=None,
+                    use_fast_reply=True,
+                )
+            raise
 
     async def analyze_reply(
         self,
