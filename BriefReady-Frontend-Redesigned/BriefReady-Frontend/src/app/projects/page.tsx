@@ -288,6 +288,7 @@ export default function ProjectsPage() {
                 <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
                   <Link
                     href="/#analyze"
+                    onClick={() => sessionStorage.removeItem("briefready_latest_analysis")}
                     style={{
                       padding: "0.65rem 1.2rem",
                       borderRadius: 999,
