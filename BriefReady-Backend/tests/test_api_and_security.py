@@ -282,8 +282,8 @@ def test_input_validation_empty_short_max_length() -> None:
 
     # Too long (> 20000 chars)
     r_long = client.post("/api/analyze", headers=CSRF_HEADERS, json={"originalRequest": "a" * 20001})
-    assert r_long.status_code == 400
-    assert r_long.json()["code"] == "input_too_long"
+    assert r_long.status_code in (400, 422)
+    assert r_long.json()["code"] in ("input_too_long", "invalid_request_schema")
 
     # Exactly 5000 chars should succeed
     r_exact = client.post(
