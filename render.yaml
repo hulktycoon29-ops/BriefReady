@@ -23,12 +23,14 @@ services:
         generateValue: true
       - key: CORS_ORIGINS
         value: https://briefready-frontend.onrender.com
+      - key: DATABASE_URL
+        sync: false
 
   - type: web
     name: briefready-frontend
     runtime: node
     plan: free
-    rootDir: BriefReady-Frontend/BriefReady-Frontend
+    rootDir: BriefReady-Frontend-Redesigned/BriefReady-Frontend
     buildCommand: npm install && npm run build
     startCommand: npm run start -- -p $PORT
     envVars:

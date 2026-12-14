@@ -163,3 +163,72 @@ export async function getHistoricalCalibration(
   if (!res.ok) return null;
   return (await res.json()) as HistoricalCalibration;
 }
+
+export async function updateSavedProject(
+  projectId: string,
+  payload: {
+    title?: string;
+    analysis?: unknown;
+    brief?: unknown;
+    deliverables?: unknown[];
+    plan?: unknown;
+    baseline?: unknown;
+    status?: string;
+    versionSummary?: string;
+  }
+): Promise<SavedProjectDetail> {
+  const res = await fetch(`/api/projects/${projectId}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", "X-Requested-With": "BriefReady" },
+    credentials: "include",
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(await parseErr(res, "Could not update project."));
+  return (await res.json()) as SavedProjectDetail;
+}
+
+export async function saveProjectActuals(
+  projectId: string,
+  payload: {
+    projectDomain: string;
+    estimatedMinHours: number;
+    estimatedMaxHours: number;
+    actualHours: number;
+    estimatedMinDays: number;
+    estimatedMaxDays: number;
+    actualDays: number;
+    currency: string;
+    estimatedMinCost: number | null;
+    estimatedMaxCost: number | null;
+    actualCost: number | null;
+    scopeChanged: boolean;
+    varianceReason: string;
+  }
+): Promise<void> {
+  const res = await fetch(`/api/projects/${projectId}/actuals`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Requested-With": "BriefReady" },
+    credentials: "include",
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(await parseErr(res, "Could not save actuals."));
+}
+
+export async function recordScopeDecision(
+  projectId: string,
+  payload: {
+    requestSnippet: string;
+    classification: string;
+    reason: string;
+    likelyImpact: string;
+    decision: "accepted" | "rejected" | "clarify" | "deferred";
+  }
+): Promise<void> {
+  const res = await fetch(`/api/projects/${projectId}/scope-decisions`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Requested-With": "BriefReady" },
+    credentials: "include",
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(await parseErr(res, "Could not record scope decision."));
+}

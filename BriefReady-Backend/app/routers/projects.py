@@ -3,14 +3,15 @@
 from __future__ import annotations
 
 import json
-from typing import Any, Optional
+from datetime import datetime, timezone
+from typing import Any, Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from ..database import get_db
-from ..models import Project, ProjectActual, ProjectVersion, User
+from ..models import Project, ProjectActual, ProjectVersion, ScopeChangeProposal, User
 from .auth import get_current_user
 
 router = APIRouter(prefix="/api/projects", tags=["projects"])
@@ -385,4 +386,94 @@ def save_project_actual(
         "scopeChanged": rec.scope_changed,
         "varianceReason": rec.variance_reason,
         "completedAt": rec.completed_at.isoformat(),
+    }
+
+
+class ScopeDecisionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    requestSnippet: str = Field(min_length=1, max_length=2000)
+    classification: str = Field(min_length=2, max_length=64)
+    reason: str = ""
+    likelyImpact: str = ""
+    decision: Literal["accepted", "rejected", "clarify", "deferred"]
+
+
+@router.get("/{project_id}/scope-decisions")
+def list_scope_decisions(
+    project_id: str,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    proj = _get_owned_project(project_id, user, db)
+    rows = (
+        db.query(ScopeChangeProposal)
+        .filter(ScopeChangeProposal.project_id == proj.id)
+        .order_by(ScopeChangeProposal.created_at.desc())
+        .all()
+    )
+    return {
+        "decisions": [
+            {
+                "id": r.id,
+                "requestSnippet": r.request_snippet,
+                "classification": r.classification,
+                "reason": r.reason,
+                "likelyImpact": r.likely_impact,
+                "decision": r.decision,
+                "decidedAt": r.decided_at.isoformat() if r.decided_at else None,
+            }
+            for r in rows
+        ]
+    }
+
+
+@router.post("/{project_id}/scope-decisions", status_code=201)
+def record_scope_decision(
+    project_id: str,
+    body: ScopeDecisionRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    proj = _get_owned_project(project_id, user, db)
+    now = datetime.now(timezone.utc)
+    rec = ScopeChangeProposal(
+        project_id=proj.id,
+        owner_id=user.id,
+        request_snippet=body.requestSnippet.strip(),
+        classification=body.classification,
+        reason=body.reason.strip(),
+        likely_impact=body.likelyImpact.strip(),
+        decision=body.decision,
+        decided_at=now,
+    )
+    db.add(rec)
+
+    if body.decision == "accepted":
+        proj.current_version += 1
+        db.add(
+            ProjectVersion(
+                project_id=proj.id,
+                version_number=proj.current_version,
+                summary=f"Accepted scope change: {body.requestSnippet[:100]}",
+                snapshot_json=json.dumps(
+                    {
+                        "analysis": json.loads(proj.analysis_json),
+                        "brief": json.loads(proj.brief_json),
+                        "deliverables": json.loads(proj.deliverables_json),
+                        "plan": json.loads(proj.plan_json) if proj.plan_json else None,
+                    }
+                ),
+            )
+        )
+
+    db.commit()
+    db.refresh(rec)
+    return {
+        "id": rec.id,
+        "requestSnippet": rec.request_snippet,
+        "classification": rec.classification,
+        "decision": rec.decision,
+        "decidedAt": rec.decided_at.isoformat() if rec.decided_at else None,
+        "currentVersion": proj.current_version,
     }

@@ -71,8 +71,14 @@ export default function ProjectsPage() {
       sessionStorage.setItem(
         "briefready_latest_analysis",
         JSON.stringify({
+          projectId: detail.id,
           originalRequest: detail.originalRequest,
           analysis: detail.analysis,
+          brief: detail.brief,
+          deliverables: detail.deliverables,
+          plan: detail.plan,
+          baseline: detail.baseline,
+          currentVersion: detail.currentVersion,
         })
       );
       router.push("/results");

@@ -524,6 +524,7 @@ export function ResultsDashboard({
         />
 
         <ProjectPlanningSection
+          projectId={savedProjectId}
           analysis={analysis}
           brief={brief}
           deliverables={deliverables}

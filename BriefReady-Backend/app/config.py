@@ -70,7 +70,7 @@ class Settings(BaseModel):
 
     # Validation limits
     min_request_chars: int = 20
-    max_request_chars: int = 20000
+    max_request_chars: int = 5000
     max_answer_chars: int = 1500
     max_history_entries: int = 40
     max_body_bytes: int = Field(

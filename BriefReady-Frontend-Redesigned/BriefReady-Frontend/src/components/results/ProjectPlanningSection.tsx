@@ -13,6 +13,13 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { checkScopeChange, generateProjectPlan } from "@/lib/planningApi";
+import {
+  getHistoricalCalibration,
+  recordScopeDecision,
+  saveProjectActuals,
+  updateSavedProject,
+  type HistoricalCalibration,
+} from "@/lib/workspaceApi";
 import type {
   CostRange,
   EffortRange,
@@ -28,6 +35,7 @@ import type { DeliverableItem, EditableBrief, ProjectAnalysisResponse } from "@/
 import styles from "./ProjectPlanningSection.module.css";
 
 interface ProjectPlanningSectionProps {
+  projectId?: string | null;
   analysis: ProjectAnalysisResponse;
   brief: EditableBrief;
   deliverables: DeliverableItem[];
@@ -122,10 +130,12 @@ function recalculatePlan(plan: ProjectPlan, rateCfg: RateConfig): ProjectPlan {
 }
 
 export function ProjectPlanningSection({
+  projectId = null,
   analysis,
   brief,
   deliverables,
 }: ProjectPlanningSectionProps) {
+  const [calibration, setCalibration] = useState<HistoricalCalibration | null>(null);
   const [requirementsConfirmed, setRequirementsConfirmed] = useState(false);
   const [rateConfig, setRateConfig] = useState<RateConfig>({
     rate: null,
@@ -155,6 +165,9 @@ export function ProjectPlanningSection({
   const [savedActuals, setSavedActuals] = useState<ProjectActualRecord[]>([]);
 
   useEffect(() => {
+    void getHistoricalCalibration(analysis.projectDomain || "General").then((cal) => {
+      if (cal) setCalibration(cal);
+    });
     try {
       const raw = localStorage.getItem(ACTUALS_STORAGE_KEY);
       if (raw) {
@@ -164,7 +177,7 @@ export function ProjectPlanningSection({
     } catch {
       // ignore storage errors
     }
-  }, []);
+  }, [analysis.projectDomain]);
 
   const confirmedList = useMemo(
     () => analysis.confirmed.map((c) => c.title),
@@ -217,6 +230,14 @@ export function ProjectPlanningSection({
     };
     setPlan(approved);
     setBaseline(structuredClone(approved));
+    if (projectId) {
+      void updateSavedProject(projectId, {
+        plan: approved,
+        baseline: approved,
+        status: "approved",
+        versionSummary: "Approved project plan & baseline",
+      }).catch(() => {});
+    }
   };
 
   const handleUpdateTaskTitle = (milestoneId: string, taskId: string, title: string) => {
@@ -298,9 +319,19 @@ export function ProjectPlanningSection({
   };
 
   const handleScopeDecision = (id: string, decision: ScopeDecision) => {
+    const target = scopeItems.find((i) => i.id === id);
     setScopeItems((prev) =>
       prev.map((item) => (item.id === id ? { ...item, decision } : item))
     );
+    if (projectId && target && decision !== "pending") {
+      void recordScopeDecision(projectId, {
+        requestSnippet: target.requestSnippet,
+        classification: target.classification,
+        reason: target.reason,
+        likelyImpact: target.likelyImpact,
+        decision,
+      }).catch(() => {});
+    }
   };
 
   const handleSaveActuals = () => {
@@ -330,6 +361,23 @@ export function ProjectPlanningSection({
 
     const next = [record, ...savedActuals].slice(0, 20);
     setSavedActuals(next);
+    if (projectId) {
+      void saveProjectActuals(projectId, {
+        projectDomain: record.projectDomain,
+        estimatedMinHours: record.estimatedMinHours,
+        estimatedMaxHours: record.estimatedMaxHours,
+        actualHours: record.actualHours,
+        estimatedMinDays: record.estimatedMinDays,
+        estimatedMaxDays: record.estimatedMaxDays,
+        actualDays: record.actualDays,
+        currency: record.currency,
+        estimatedMinCost: record.estimatedMinCost,
+        estimatedMaxCost: record.estimatedMaxCost,
+        actualCost: record.actualCost,
+        scopeChanged: record.scopeChanged,
+        varianceReason: record.varianceReason,
+      }).catch(() => {});
+    }
     try {
       localStorage.setItem(ACTUALS_STORAGE_KEY, JSON.stringify(next));
     } catch {

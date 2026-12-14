@@ -139,3 +139,20 @@ class ProjectActual(Base):
     completed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
     project: Mapped["Project"] = relationship(back_populates="actuals")
+
+
+class ScopeChangeProposal(Base):
+    __tablename__ = "scope_change_proposals"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=_uuid)
+    project_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("projects.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    owner_id: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    request_snippet: Mapped[str] = mapped_column(Text, nullable=False)
+    classification: Mapped[str] = mapped_column(String(64), nullable=False)
+    reason: Mapped[str] = mapped_column(Text, default="")
+    likely_impact: Mapped[str] = mapped_column(Text, default="")
+    decision: Mapped[str] = mapped_column(String(32), default="pending")
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
