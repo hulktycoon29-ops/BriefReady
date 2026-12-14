@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import email
 import io
 import json
@@ -24,8 +25,59 @@ DOCUMENT_EXTENSIONS = {".pdf", ".docx", ".eml", ".txt"}
 AUDIO_EXTENSIONS = {".mp3", ".wav", ".m4a", ".ogg", ".webm", ".mp4", ".mpeg", ".flac"}
 
 
-def extract_pdf_text(data: bytes) -> str:
-    """Extract text from PDF using pypdf with pymupdf fallback."""
+def _ocr_scanned_pdf(data: bytes, settings: Settings | None) -> str:
+    """Render scanned PDF pages to PNG via pymupdf and transcribe with Groq Vision."""
+    if not settings or not settings.groq_api_key or settings.groq_api_key == "your_groq_api_key_here":
+        raise ValueError(
+            "This PDF appears to be scanned/image-based, and GROQ_API_KEY is not configured for OCR."
+        )
+
+    doc = fitz.open(stream=data, filetype="pdf")
+    if len(doc) == 0:
+        raise ValueError("The PDF file contains no pages.")
+
+    client = Groq(api_key=settings.groq_api_key, timeout=settings.ai_timeout_seconds)
+    page_texts: list[str] = []
+    max_pages = min(len(doc), 10)
+
+    for idx in range(max_pages):
+        pix = doc[idx].get_pixmap(dpi=150)
+        png_bytes = pix.tobytes("png")
+        b64 = base64.b64encode(png_bytes).decode("ascii")
+        try:
+            completion = client.chat.completions.create(
+                model="meta-llama/llama-4-scout-17b-16e-instruct",
+                messages=[
+                    {
+                        "role": "user",
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "Transcribe all readable text from this scanned document page verbatim in reading order. Return only the transcribed text.",
+                            },
+                            {
+                                "type": "image_url",
+                                "image_url": {"url": f"data:image/png;base64,{b64}"},
+                            },
+                        ],
+                    }
+                ],
+                temperature=0.0,
+            )
+            txt = (completion.choices[0].message.content or "").strip()
+            if txt:
+                page_texts.append(txt)
+        except Exception as exc:
+            raise ValueError(f"OCR failed on page {idx + 1}: {exc}") from exc
+
+    combined = "\n\n".join(page_texts).strip()
+    if not combined:
+        raise ValueError("OCR could not extract any readable text from this scanned PDF.")
+    return combined
+
+
+def extract_pdf_text(data: bytes, settings: Settings | None = None) -> str:
+    """Extract selectable text from PDF, falling back to Vision OCR for scanned PDFs."""
     text_parts: list[str] = []
     try:
         reader = PdfReader(io.BytesIO(data))
@@ -48,9 +100,7 @@ def extract_pdf_text(data: bytes) -> str:
 
     combined = "\n\n".join(text_parts).strip()
     if not combined:
-        raise ValueError(
-            "No readable text found in this PDF. If it is a scanned image PDF, please paste the text or upload a searchable PDF."
-        )
+        return _ocr_scanned_pdf(data, settings)
     return combined
 
 

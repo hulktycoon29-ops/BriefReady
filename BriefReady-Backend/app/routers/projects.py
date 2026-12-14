@@ -496,6 +496,7 @@ def record_scope_decision(
             plan_data["version"] = int(plan_data.get("version", 1)) + 1
             plan_data["updatedAt"] = now.isoformat()
             proj.plan_json = json.dumps(plan_data)
+            proj.baseline_json = proj.plan_json
 
         proj.current_version += 1
         db.add(

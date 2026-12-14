@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
@@ -22,7 +22,7 @@ interface SharedProjectView {
   currentVersion: number;
 }
 
-export default function SharedProjectPage() {
+function SharedProjectContent() {
   const params = useParams<{ token: string }>();
   const token = params?.token ?? "";
   const [data, setData] = useState<SharedProjectView | null>(null);
@@ -196,5 +196,13 @@ export default function SharedProjectPage() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function SharedProjectPage() {
+  return (
+    <Suspense fallback={<p style={{ padding: "2rem" }}>Loading...</p>}>
+      <SharedProjectContent />
+    </Suspense>
   );
 }

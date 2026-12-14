@@ -53,7 +53,7 @@ async def process_input(
         try:
             if ext == ".pdf":
                 input_type = "pdf"
-                extracted = extract_pdf_text(data)
+                extracted = extract_pdf_text(data, cfg)
             elif ext == ".docx":
                 input_type = "docx"
                 extracted = extract_docx_text(data)
