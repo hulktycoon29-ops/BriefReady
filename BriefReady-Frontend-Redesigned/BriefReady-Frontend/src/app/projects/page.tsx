@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FolderOpen, LogOut, Trash2, UserCheck } from "lucide-react";
+import { Eye, EyeOff, FolderOpen, LogOut, Search, Trash2, UserCheck } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Button } from "@/components/ui/Button";
 import {
@@ -22,12 +22,20 @@ export default function ProjectsPage() {
   const router = useRouter();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
   const [mode, setMode] = useState<"login" | "register">("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [projects, setProjects] = useState<SavedProjectSummary[]>([]);
+
+  // Search, filter & sort
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"all" | "draft" | "approved">("all");
+  const [sortBy, setSortBy] = useState<"newest" | "oldest" | "title">("newest");
 
   const loadWorkspace = async () => {
     setLoading(true);
@@ -39,7 +47,7 @@ export default function ProjectsPage() {
         setProjects(list);
       }
     } catch {
-      // ignore
+      setError("Could not load saved projects.");
     } finally {
       setLoading(false);
     }
@@ -52,6 +60,11 @@ export default function ProjectsPage() {
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    if (mode === "register" && password !== confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+    setSubmitting(true);
     try {
       const authed =
         mode === "login"
@@ -62,10 +75,13 @@ export default function ProjectsPage() {
       setProjects(list);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Authentication failed.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
   const handleOpenProject = async (id: string) => {
+    setError(null);
     try {
       const detail = await getSavedProject(id);
       sessionStorage.setItem(
@@ -88,9 +104,13 @@ export default function ProjectsPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm("Delete this saved project?")) return;
-    await deleteSavedProject(id);
-    setProjects((prev) => prev.filter((p) => p.id !== id));
+    if (!window.confirm("Delete this saved project? This cannot be undone.")) return;
+    try {
+      await deleteSavedProject(id);
+      setProjects((prev) => prev.filter((p) => p.id !== id));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not delete project.");
+    }
   };
 
   const handleLogout = async () => {
@@ -98,6 +118,19 @@ export default function ProjectsPage() {
     setUser(null);
     setProjects([]);
   };
+
+  const filteredProjects = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return projects
+      .filter((p) => (statusFilter === "all" ? true : p.status === statusFilter))
+      .filter((p) => (!q ? true : p.title.toLowerCase().includes(q)))
+      .sort((a, b) => {
+        if (sortBy === "title") return a.title.localeCompare(b.title);
+        const ta = new Date(a.updatedAt).getTime();
+        const tb = new Date(b.updatedAt).getTime();
+        return sortBy === "newest" ? tb - ta : ta - tb;
+      });
+  }, [projects, searchQuery, statusFilter, sortBy]);
 
   return (
     <div
@@ -107,7 +140,7 @@ export default function ProjectsPage() {
       }}
     >
       <Header solid badgeLabel="Saved Projects" />
-      <main style={{ maxWidth: 960, margin: "0 auto", padding: "7rem 1.5rem 4rem" }}>
+      <main style={{ maxWidth: 1000, margin: "0 auto", padding: "7rem 1.5rem 4rem" }}>
         <div
           style={{
             background: "linear-gradient(145deg, rgba(246,214,224,.94), rgba(235,188,204,.9))",
@@ -131,12 +164,13 @@ export default function ProjectsPage() {
               </p>
               <form
                 onSubmit={handleAuth}
-                style={{ display: "flex", flexDirection: "column", gap: "0.85rem", maxWidth: 420 }}
+                style={{ display: "flex", flexDirection: "column", gap: "0.85rem", maxWidth: 440 }}
               >
                 {mode === "register" && (
                   <input
                     type="text"
                     required
+                    minLength={2}
                     placeholder="Full name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -161,28 +195,65 @@ export default function ProjectsPage() {
                     background: "#fff",
                   }}
                 />
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  placeholder="Password (min 8 chars)"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  style={{
-                    padding: "0.75rem 1rem",
-                    borderRadius: 10,
-                    border: "1.5px solid rgba(127,29,63,.3)",
-                    background: "#fff",
-                  }}
-                />
+                <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    required
+                    minLength={8}
+                    placeholder="Password (min 8 chars)"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    style={{
+                      width: "100%",
+                      padding: "0.75rem 2.75rem 0.75rem 1rem",
+                      borderRadius: 10,
+                      border: "1.5px solid rgba(127,29,63,.3)",
+                      background: "#fff",
+                    }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    style={{
+                      position: "absolute",
+                      right: 10,
+                      background: "transparent",
+                      border: 0,
+                      color: "#5c1330",
+                      cursor: "pointer",
+                    }}
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
+                {mode === "register" && (
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    required
+                    minLength={8}
+                    placeholder="Confirm password"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    style={{
+                      padding: "0.75rem 1rem",
+                      borderRadius: 10,
+                      border: "1.5px solid rgba(127,29,63,.3)",
+                      background: "#fff",
+                    }}
+                  />
+                )}
                 {error && <p style={{ color: "#7f1d3f", fontWeight: 700 }}>{error}</p>}
-                <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
-                  <Button type="submit" variant="primary">
+                <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", flexWrap: "wrap" }}>
+                  <Button type="submit" variant="primary" isLoading={submitting}>
                     {mode === "login" ? "Sign In" : "Create Account"}
                   </Button>
                   <button
                     type="button"
-                    onClick={() => setMode(mode === "login" ? "register" : "login")}
+                    onClick={() => {
+                      setError(null);
+                      setMode(mode === "login" ? "register" : "login");
+                    }}
                     style={{
                       background: "transparent",
                       border: 0,
@@ -214,7 +285,7 @@ export default function ProjectsPage() {
                   </h1>
                   <p style={{ color: "#3b1b28" }}>{user.email}</p>
                 </div>
-                <div style={{ display: "flex", gap: "0.75rem" }}>
+                <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
                   <Link
                     href="/#analyze"
                     style={{
@@ -233,13 +304,69 @@ export default function ProjectsPage() {
                 </div>
               </div>
 
-              {projects.length === 0 ? (
+              {projects.length > 0 && (
+                <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
+                  <div style={{ position: "relative", flex: 1, minWidth: 200 }}>
+                    <Search
+                      size={16}
+                      style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: "#5c1330" }}
+                    />
+                    <input
+                      type="text"
+                      placeholder="Search saved projects..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      style={{
+                        width: "100%",
+                        padding: "0.6rem 0.9rem 0.6rem 2.2rem",
+                        borderRadius: 10,
+                        border: "1.5px solid rgba(127,29,63,.28)",
+                        background: "#fff",
+                      }}
+                    />
+                  </div>
+                  <select
+                    value={statusFilter}
+                    onChange={(e) => setStatusFilter(e.target.value as "all" | "draft" | "approved")}
+                    style={{
+                      padding: "0.6rem 0.9rem",
+                      borderRadius: 10,
+                      border: "1.5px solid rgba(127,29,63,.28)",
+                      background: "#fff",
+                    }}
+                  >
+                    <option value="all">All Statuses</option>
+                    <option value="draft">Draft</option>
+                    <option value="approved">Approved</option>
+                  </select>
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as "newest" | "oldest" | "title")}
+                    style={{
+                      padding: "0.6rem 0.9rem",
+                      borderRadius: 10,
+                      border: "1.5px solid rgba(127,29,63,.28)",
+                      background: "#fff",
+                    }}
+                  >
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="title">Title (A–Z)</option>
+                  </select>
+                </div>
+              )}
+
+              {error && <p style={{ color: "#7f1d3f", fontWeight: 700 }}>{error}</p>}
+
+              {filteredProjects.length === 0 ? (
                 <p style={{ color: "#24131a", fontSize: "1.05rem" }}>
-                  No saved projects yet. Analyze a project on the home page and click &ldquo;Save Project&rdquo; on the results dashboard.
+                  {projects.length === 0
+                    ? 'No saved projects yet. Analyze a project on the home page and click "Save Project" on the results dashboard.'
+                    : "No projects match your search or filter."}
                 </p>
               ) : (
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
-                  {projects.map((p) => (
+                  {filteredProjects.map((p) => (
                     <div
                       key={p.id}
                       style={{
@@ -257,7 +384,8 @@ export default function ProjectsPage() {
                       <div>
                         <strong style={{ fontSize: "1.15rem", color: "#190b12" }}>{p.title}</strong>
                         <div style={{ fontSize: "0.92rem", color: "#3b1b28", marginTop: 4 }}>
-                          Version {p.currentVersion} • Status: {p.status} • Updated{" "}
+                          Version {p.currentVersion} • Status: {p.status} • Created{" "}
+                          {new Date(p.createdAt).toLocaleDateString()} • Updated{" "}
                           {new Date(p.updatedAt).toLocaleDateString()}
                         </div>
                       </div>

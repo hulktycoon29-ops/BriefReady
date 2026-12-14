@@ -141,6 +141,38 @@ export async function createProjectShareLink(
   return (await res.json()) as { token: string; expiresAt: string };
 }
 
+export async function revokeProjectShareLinks(projectId: string): Promise<void> {
+  const res = await fetch(`/api/projects/${projectId}/share`, {
+    method: "DELETE",
+    headers: { "X-Requested-With": "BriefReady" },
+    credentials: "include",
+  });
+  if (!res.ok) throw new Error(await parseErr(res, "Could not revoke share links."));
+}
+
+export async function listProjectVersions(projectId: string): Promise<
+  Array<{
+    id: string;
+    versionNumber: number;
+    summary: string;
+    createdAt: string;
+  }>
+> {
+  const res = await fetch(`/api/projects/${projectId}/versions`, {
+    credentials: "include",
+  });
+  if (!res.ok) throw new Error(await parseErr(res, "Could not load version history."));
+  const data = (await res.json()) as {
+    versions: Array<{
+      id: string;
+      versionNumber: number;
+      summary: string;
+      createdAt: string;
+    }>;
+  };
+  return data.versions;
+}
+
 export async function processUploadedInput(file: File): Promise<ProcessedInputResult> {
   const form = new FormData();
   form.append("file", file);

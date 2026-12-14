@@ -9,12 +9,19 @@ import {
   BookmarkCheck,
   CheckCircle2,
   FolderOpen,
+  History,
   Layers,
   Quote,
   Share2,
+  ShieldOff,
   X,
 } from "lucide-react";
-import { createProjectShareLink, saveNewProject } from "@/lib/workspaceApi";
+import {
+  createProjectShareLink,
+  listProjectVersions,
+  revokeProjectShareLinks,
+  saveNewProject,
+} from "@/lib/workspaceApi";
 import { Header, type HeaderNavItem } from "@/components/layout/Header";
 import { ClarificationSystem } from "@/components/results/ClarificationSystem";
 import { DeliverablesChecklist } from "@/components/results/DeliverablesChecklist";
@@ -163,6 +170,36 @@ export function ResultsDashboard({
   );
   const [shareUrl, setShareUrl] = useState<string | null>(null);
   const [workspaceMsg, setWorkspaceMsg] = useState<string | null>(null);
+  const [showVersions, setShowVersions] = useState(false);
+  const [versions, setVersions] = useState<
+    Array<{ id: string; versionNumber: number; summary: string; createdAt: string }>
+  >([]);
+
+  const handleToggleVersions = async () => {
+    if (!savedProjectId) return;
+    if (showVersions) {
+      setShowVersions(false);
+      return;
+    }
+    try {
+      const list = await listProjectVersions(savedProjectId);
+      setVersions(list);
+      setShowVersions(true);
+    } catch (err) {
+      setWorkspaceMsg(err instanceof Error ? err.message : "Could not load version history.");
+    }
+  };
+
+  const handleRevokeShare = async () => {
+    if (!savedProjectId) return;
+    try {
+      await revokeProjectShareLinks(savedProjectId);
+      setShareUrl(null);
+      setWorkspaceMsg("All client share links for this project have been revoked.");
+    } catch (err) {
+      setWorkspaceMsg(err instanceof Error ? err.message : "Could not revoke share links.");
+    }
+  };
 
   const handleSaveProject = async () => {
     setWorkspaceMsg(null);
@@ -425,6 +462,18 @@ export function ResultsDashboard({
                 <Share2 size={15} aria-hidden="true" />
                 <span>Share Client Link</span>
               </button>
+              {savedProjectId && (
+                <button type="button" className={styles.backLink} onClick={handleToggleVersions}>
+                  <History size={15} aria-hidden="true" />
+                  <span>{showVersions ? "Hide History" : "Version History"}</span>
+                </button>
+              )}
+              {shareUrl && (
+                <button type="button" className={styles.backLink} onClick={handleRevokeShare}>
+                  <ShieldOff size={15} aria-hidden="true" />
+                  <span>Revoke Link</span>
+                </button>
+              )}
               <Link href="/projects" className={styles.backLink}>
                 <FolderOpen size={15} aria-hidden="true" />
                 <span>My Projects</span>
@@ -445,6 +494,44 @@ export function ResultsDashboard({
                   )}
                 </div>
               </div>
+            </div>
+          )}
+
+          {showVersions && (
+            <div className={styles.requestCard}>
+              <div className={styles.requestHeader}>
+                <span className={styles.requestLabel}>
+                  <History size={14} aria-hidden="true" />
+                  <span>Version History</span>
+                </span>
+              </div>
+              {versions.length === 0 ? (
+                <p className={styles.requestText}>No versions recorded yet.</p>
+              ) : (
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                  {versions.map((v) => (
+                    <div
+                      key={v.id}
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        gap: "1rem",
+                        flexWrap: "wrap",
+                        padding: "0.55rem 0.75rem",
+                        borderRadius: 10,
+                        background: "rgba(255,249,250,0.85)",
+                      }}
+                    >
+                      <strong style={{ color: "#190b12" }}>
+                        v{v.versionNumber} — {v.summary}
+                      </strong>
+                      <span style={{ color: "#3b1b28", fontSize: "0.9rem" }}>
+                        {new Date(v.createdAt).toLocaleString()}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
