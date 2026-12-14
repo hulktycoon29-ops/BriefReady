@@ -11,7 +11,9 @@ from fastapi.responses import JSONResponse
 
 from .ai_bridge import AIBridge, AIPipelineError
 from .config import Settings, get_settings
+from .database import create_tables
 from .logging_config import configure_logging, get_logger
+from .routers import auth, inputs, projects, sharing
 from .schemas import (
     AnalyzeReplyRequest,
     AnalyzeRequest,
@@ -56,6 +58,7 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
+        create_tables()
         if not bridge.is_ready:
             bridge.startup_load()
         yield
@@ -82,7 +85,7 @@ def create_app(
         CORSMiddleware,
         allow_origins=cfg.cors_origins,
         allow_credentials=True,
-        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
         allow_headers=["Content-Type", "X-Requested-With"],
         max_age=600,
     )
@@ -322,6 +325,11 @@ def create_app(
                 status_code=503,
                 content={"detail": "Scope comparison service is currently unavailable."},
             )
+
+    app.include_router(auth.router)
+    app.include_router(projects.router)
+    app.include_router(sharing.router)
+    app.include_router(inputs.router)
 
     return app
 

@@ -173,11 +173,16 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
                     content={"error": "HTTPS is required.", "code": "https_required"},
                 )
 
-        # 2. Enforce request size limit
+        # 2. Enforce request size limit (25 MB for file/audio uploads, 64 KB for JSON)
+        max_allowed = (
+            25 * 1024 * 1024
+            if request.url.path.startswith("/api/inputs/process")
+            else self.settings.max_body_bytes
+        )
         content_length = request.headers.get("content-length")
         if content_length is not None:
             try:
-                if int(content_length) > self.settings.max_body_bytes:
+                if int(content_length) > max_allowed:
                     return JSONResponse(
                         status_code=413,
                         content={"error": "Request payload is too large.", "code": "payload_too_large"},
@@ -190,8 +195,12 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 
         # 3. Enforce Content-Type on mutating requests
         if request.method in ("POST", "PUT", "PATCH"):
-            content_type = request.headers.get("content-type", "")
-            if "application/json" not in content_type.lower():
+            content_type = request.headers.get("content-type", "").lower()
+            is_upload = request.url.path.startswith("/api/inputs/process")
+            valid_ct = "application/json" in content_type or (
+                is_upload and "multipart/form-data" in content_type
+            )
+            if not valid_ct:
                 return JSONResponse(
                     status_code=415,
                     content={"error": "Content-Type must be application/json.", "code": "unsupported_media_type"},

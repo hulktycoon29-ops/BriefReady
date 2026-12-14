@@ -6,11 +6,15 @@ import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
   ArrowLeft,
+  BookmarkCheck,
   CheckCircle2,
+  FolderOpen,
   Layers,
   Quote,
+  Share2,
   X,
 } from "lucide-react";
+import { createProjectShareLink, saveNewProject } from "@/lib/workspaceApi";
 import { Header, type HeaderNavItem } from "@/components/layout/Header";
 import { ClarificationSystem } from "@/components/results/ClarificationSystem";
 import { DeliverablesChecklist } from "@/components/results/DeliverablesChecklist";
@@ -144,6 +148,45 @@ export function ResultsDashboard({
   const [deliverables, setDeliverables] = useState<DeliverableItem[]>(() =>
     createInitialDeliverables(initialData.analysis.deliverables)
   );
+  const [savedProjectId, setSavedProjectId] = useState<string | null>(null);
+  const [shareUrl, setShareUrl] = useState<string | null>(null);
+  const [workspaceMsg, setWorkspaceMsg] = useState<string | null>(null);
+
+  const handleSaveProject = async () => {
+    setWorkspaceMsg(null);
+    try {
+      const saved = await saveNewProject({
+        title: brief.projectOverview.slice(0, 120) || "Untitled Project",
+        originalRequest,
+        analysis,
+        brief,
+        deliverables,
+      });
+      setSavedProjectId(saved.id);
+      setWorkspaceMsg("Project saved to your account.");
+    } catch (err) {
+      setWorkspaceMsg(
+        err instanceof Error
+          ? `${err.message} (Sign in at /projects first)`
+          : "Sign in at /projects to save."
+      );
+    }
+  };
+
+  const handleShareProject = async () => {
+    if (!savedProjectId) {
+      setWorkspaceMsg("Save the project first to generate a client share link.");
+      return;
+    }
+    try {
+      const { token } = await createProjectShareLink(savedProjectId);
+      const url = `${window.location.origin}/share/${token}`;
+      setShareUrl(url);
+      setWorkspaceMsg("Client share link generated.");
+    } catch (err) {
+      setWorkspaceMsg(err instanceof Error ? err.message : "Could not create share link.");
+    }
+  };
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -357,11 +400,41 @@ export function ResultsDashboard({
               </h1>
             </div>
 
-            <div className={styles.domainBadge}>
-              <Layers size={15} className={styles.domainIcon} aria-hidden="true" />
-              <span>Domain: {analysis.projectDomain}</span>
+            <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", alignItems: "center" }}>
+              <div className={styles.domainBadge}>
+                <Layers size={15} className={styles.domainIcon} aria-hidden="true" />
+                <span>Domain: {analysis.projectDomain}</span>
+              </div>
+              <button type="button" className={styles.backLink} onClick={handleSaveProject}>
+                <BookmarkCheck size={15} aria-hidden="true" />
+                <span>{savedProjectId ? "Saved" : "Save Project"}</span>
+              </button>
+              <button type="button" className={styles.backLink} onClick={handleShareProject}>
+                <Share2 size={15} aria-hidden="true" />
+                <span>Share Client Link</span>
+              </button>
+              <Link href="/projects" className={styles.backLink}>
+                <FolderOpen size={15} aria-hidden="true" />
+                <span>My Projects</span>
+              </Link>
             </div>
           </div>
+
+          {(workspaceMsg || shareUrl) && (
+            <div className={styles.updateBanner} role="status">
+              <div className={styles.updateBannerContent}>
+                <CheckCircle2 size={18} className={styles.updateBannerIcon} aria-hidden="true" />
+                <div>
+                  {workspaceMsg && <div className={styles.updateBannerTitle}>{workspaceMsg}</div>}
+                  {shareUrl && (
+                    <div className={styles.updateBannerDetail}>
+                      Client Link: <a href={shareUrl} target="_blank" rel="noreferrer">{shareUrl}</a>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
 
           <div className={styles.requestCard}>
             <div className={styles.requestHeader}>

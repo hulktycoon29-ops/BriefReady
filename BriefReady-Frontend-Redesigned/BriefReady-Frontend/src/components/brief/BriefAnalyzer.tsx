@@ -1,11 +1,12 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, CheckCircle2, Loader2, RotateCcw, Sparkles } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, RotateCcw, Sparkles, Upload } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SAMPLE_REQUESTS } from "@/data/briefContent";
 import { analyzeProjectRequest } from "@/lib/briefApi";
+import { processUploadedInput } from "@/lib/workspaceApi";
 import type { SampleRequest } from "@/types/brief";
 import { SampleRequestList } from "./SampleRequestList";
 import styles from "./BriefAnalyzer.module.css";
@@ -22,6 +23,35 @@ export function BriefAnalyzer() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisReadyNotice, setAnalysisReadyNotice] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const [detectedLangNotice, setDetectedLangNotice] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleFileUpload = async (file: File | undefined) => {
+    if (!file) return;
+    setIsUploading(true);
+    setErrorMessage(null);
+    setDetectedLangNotice(null);
+    try {
+      const result = await processUploadedInput(file);
+      const clipped = result.normalizedText.slice(0, MAX_CHARACTERS);
+      handleTextChange(clipped);
+      if (result.wasTranslated) {
+        setDetectedLangNotice(
+          `Detected ${result.detectedLanguage} (${result.inputType}) — normalized to English for analysis.`
+        );
+      } else {
+        setDetectedLangNotice(
+          `Extracted from ${result.inputType.toUpperCase()} (${result.detectedLanguage}).`
+        );
+      }
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : "Could not process uploaded file.");
+    } finally {
+      setIsUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  };
 
   const characterCount = requestText.length;
   const trimmedLength = requestText.trim().length;
@@ -97,17 +127,37 @@ export function BriefAnalyzer() {
           <label htmlFor={textareaId} className={styles.label}>
             Client project request
           </label>
-          {characterCount > 0 && (
-            <button
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".pdf,.docx,.eml,.txt,.mp3,.wav,.m4a,.ogg,.webm,.mp4,.mpeg,.flac"
+              style={{ display: "none" }}
+              onChange={(e) => handleFileUpload(e.target.files?.[0])}
+            />
+            <Button
               type="button"
-              className={styles.clearButton}
-              onClick={handleClear}
-              disabled={isAnalyzing}
+              variant="primary"
+              isLoading={isUploading}
+              onClick={() => fileInputRef.current?.click()}
+              disabled={isAnalyzing || isUploading}
+              className={styles.analyzeBtn}
             >
-              <RotateCcw size={13} aria-hidden="true" />
-              <span>Clear</span>
-            </button>
-          )}
+              <Upload size={17} aria-hidden="true" />
+              <span>{isUploading ? "Processing..." : "Upload PDF / DOCX / EML / Audio"}</span>
+            </Button>
+            {characterCount > 0 && (
+              <button
+                type="button"
+                className={styles.clearButton}
+                onClick={handleClear}
+                disabled={isAnalyzing}
+              >
+                <RotateCcw size={13} aria-hidden="true" />
+                <span>Clear</span>
+              </button>
+            )}
+          </div>
         </div>
 
         <textarea
@@ -140,6 +190,13 @@ export function BriefAnalyzer() {
         <div className={styles.errorBox} role="alert">
           <AlertCircle size={17} aria-hidden="true" />
           <span>{errorMessage}</span>
+        </div>
+      )}
+
+      {detectedLangNotice && (
+        <div className={styles.statusBox} role="status">
+          <CheckCircle2 size={18} className={styles.statusIcon} aria-hidden="true" />
+          <span>{detectedLangNotice}</span>
         </div>
       )}
 
