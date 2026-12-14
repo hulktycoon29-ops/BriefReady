@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, FolderOpen, LogOut, Search, Trash2, UserCheck } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, FolderOpen, LogOut, Search, Trash2, UserCheck } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Button } from "@/components/ui/Button";
 import {
@@ -152,6 +152,26 @@ export default function ProjectsPage() {
             gap: "1.25rem",
           }}
         >
+          <div>
+            <Link
+              href="/"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.45rem",
+                padding: "0.5rem 1.05rem",
+                borderRadius: 999,
+                background: "#5c1330",
+                border: "1px solid #7f1d3f",
+                color: "#fff9fa",
+                fontWeight: 700,
+                fontSize: "0.95rem",
+              }}
+            >
+              <ArrowLeft size={16} aria-hidden="true" />
+              <span>Back to Home</span>
+            </Link>
+          </div>
           {loading ? (
             <p style={{ color: "#190b12", fontWeight: 600 }}>Loading workspace...</p>
           ) : !user ? (

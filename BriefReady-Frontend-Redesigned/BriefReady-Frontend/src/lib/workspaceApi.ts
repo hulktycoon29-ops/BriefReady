@@ -84,8 +84,9 @@ export async function registerUser(
 export async function logoutUser(): Promise<void> {
   await fetch("/api/auth/logout", {
     method: "POST",
-    headers: { "X-Requested-With": "BriefReady" },
+    headers: { "Content-Type": "application/json", "X-Requested-With": "BriefReady" },
     credentials: "include",
+    body: "{}",
   });
 }
 

@@ -8,6 +8,7 @@ import {
   ArrowLeft,
   BookmarkCheck,
   CheckCircle2,
+  Copy,
   FolderOpen,
   History,
   Layers,
@@ -18,6 +19,7 @@ import {
 } from "lucide-react";
 import {
   createProjectShareLink,
+  getCurrentUser,
   listProjectVersions,
   revokeProjectShareLinks,
   saveNewProject,
@@ -111,6 +113,7 @@ export function ResultsDashboard({
 }: ResultsDashboardProps) {
   const router = useRouter();
   const isMountedRef = useRef(true);
+  const hasAutoSavedRef = useRef(false);
 
   const [initialData] = useState(() => {
     if (initialAnalysis) {
@@ -169,7 +172,19 @@ export function ResultsDashboard({
     () => ("projectId" in initialData ? initialData.projectId ?? null : null)
   );
   const [shareUrl, setShareUrl] = useState<string | null>(null);
+  const [copiedLink, setCopiedLink] = useState(false);
   const [workspaceMsg, setWorkspaceMsg] = useState<string | null>(null);
+
+  const handleCopyShareLink = async () => {
+    if (!shareUrl) return;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
   const [showVersions, setShowVersions] = useState(false);
   const [versions, setVersions] = useState<
     Array<{ id: string; versionNumber: number; summary: string; createdAt: string }>
@@ -241,6 +256,25 @@ export function ResultsDashboard({
     isMountedRef.current = true;
     if (!hasLoaded) {
       router.replace("/");
+      return;
+    }
+    if (!savedProjectId && !hasAutoSavedRef.current) {
+      hasAutoSavedRef.current = true;
+      void getCurrentUser()
+        .then((u) => {
+          if (!u) return;
+          return saveNewProject({
+            title: brief.projectOverview.slice(0, 120) || "Untitled Project",
+            originalRequest,
+            analysis,
+            brief,
+            deliverables,
+          }).then((saved) => {
+            setSavedProjectId(saved.id);
+            setWorkspaceMsg("Project automatically saved to your account.");
+          });
+        })
+        .catch(() => {});
     }
     return () => {
       isMountedRef.current = false;
@@ -488,8 +522,17 @@ export function ResultsDashboard({
                 <div>
                   {workspaceMsg && <div className={styles.updateBannerTitle}>{workspaceMsg}</div>}
                   {shareUrl && (
-                    <div className={styles.updateBannerDetail}>
-                      Client Link: <a href={shareUrl} target="_blank" rel="noreferrer">{shareUrl}</a>
+                    <div
+                      className={styles.updateBannerDetail}
+                      style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}
+                    >
+                      <span>
+                        Client Link: <a href={shareUrl} target="_blank" rel="noreferrer">{shareUrl}</a>
+                      </span>
+                      <button type="button" className={styles.backLink} onClick={handleCopyShareLink}>
+                        <Copy size={15} aria-hidden="true" />
+                        <span>{copiedLink ? "Copied!" : "Copy Link"}</span>
+                      </button>
                     </div>
                   )}
                 </div>

@@ -2,7 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { FileText, Sparkles } from "lucide-react";
+import { Eye, EyeOff, FileText, LogIn, LogOut, Sparkles, UserCheck, X } from "lucide-react";
+import {
+  getCurrentUser,
+  loginUser,
+  logoutUser,
+  registerUser,
+  type AuthUser,
+} from "@/lib/workspaceApi";
 import {
   AnimatePresence,
   motion,
@@ -30,6 +37,7 @@ const DEFAULT_NAV_ITEMS: HeaderNavItem[] = [
   { label: "Features", href: "#features" },
   { label: "How It Works", href: "#how-it-works" },
   { label: "About", href: "#about" },
+  { label: "My Projects", href: "/projects" },
 ];
 
 const SPRING_TRANSITION = {
@@ -43,7 +51,48 @@ export function Header({ navItems = DEFAULT_NAV_ITEMS, badgeLabel, solid = false
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<string>(navItems[0]?.href ?? "/");
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<"login" | "register">("login");
+  const [authName, setAuthName] = useState("");
+  const [authEmail, setAuthEmail] = useState("");
+  const [authPassword, setAuthPassword] = useState("");
+  const [showAuthPassword, setShowAuthPassword] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [authLoading, setAuthLoading] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    void getCurrentUser().then((u) => {
+      if (u) setAuthUser(u);
+    });
+  }, []);
+
+  const handleAuthSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError(null);
+    setAuthLoading(true);
+    try {
+      const user =
+        authMode === "login"
+          ? await loginUser(authEmail, authPassword)
+          : await registerUser(authName, authEmail, authPassword);
+      setAuthUser(user);
+      setAuthModalOpen(false);
+      setAuthPassword("");
+      window.dispatchEvent(new Event("briefready-auth-changed"));
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : "Authentication failed.");
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleAuthLogout = async () => {
+    await logoutUser();
+    setAuthUser(null);
+    window.dispatchEvent(new Event("briefready-auth-changed"));
+  };
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -181,6 +230,56 @@ export function Header({ navItems = DEFAULT_NAV_ITEMS, badgeLabel, solid = false
           </nav>
 
           <div className={styles.actions}>
+            {authUser ? (
+              <>
+                <Link
+                  href="/projects"
+                  className={styles.cta}
+                  style={{
+                    padding: "0.55rem 1.1rem",
+                    fontSize: "1rem",
+                  }}
+                >
+                  My Projects
+                </Link>
+                <button
+                  type="button"
+                  className={styles.navLink}
+                  onClick={handleAuthLogout}
+                  title={`Signed in as ${authUser.email} — Click to sign out`}
+                  style={{
+                    border: "1px solid rgba(255,255,255,0.28)",
+                    background: "rgba(127,29,63,0.18)",
+                    color: "inherit",
+                    cursor: "pointer",
+                    gap: "0.4rem",
+                  }}
+                >
+                  <UserCheck size={15} aria-hidden="true" />
+                  <span>{authUser.name.split(" ")[0]}</span>
+                  <LogOut size={14} aria-hidden="true" />
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                className={styles.cta}
+                onClick={() => {
+                  setAuthError(null);
+                  setAuthModalOpen(true);
+                }}
+                style={{
+                  border: 0,
+                  cursor: "pointer",
+                  gap: "0.45rem",
+                  padding: "0.7rem 1.4rem",
+                  fontSize: "1.15rem",
+                }}
+              >
+                <LogIn size={17} aria-hidden="true" />
+                <span>Sign In</span>
+              </button>
+            )}
             {badgeLabel ? (
               <span className={styles.badge}>
                 <Sparkles size={14} aria-hidden="true" />
@@ -313,6 +412,169 @@ export function Header({ navItems = DEFAULT_NAV_ITEMS, badgeLabel, solid = false
           </>
         )}
       </AnimatePresence>
+
+      {authModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Sign in or register"
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 120,
+            background: "rgba(25, 11, 18, 0.55)",
+            backdropFilter: "blur(6px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "1rem",
+          }}
+          onClick={() => setAuthModalOpen(false)}
+        >
+          <div
+            style={{
+              width: "100%",
+              maxWidth: 420,
+              background: "linear-gradient(145deg, rgba(255,241,245,0.98), rgba(246,214,224,0.96))",
+              border: "3px solid rgba(127,29,63,0.4)",
+              borderRadius: 20,
+              padding: "1.6rem",
+              boxShadow: "0 24px 60px rgba(25,11,18,0.35)",
+              display: "flex",
+              flexDirection: "column",
+              gap: "1rem",
+              color: "#190b12",
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <h2 style={{ fontSize: "1.45rem", fontWeight: 800, margin: 0 }}>
+                {authMode === "login" ? "Sign in to BriefReady" : "Create Account"}
+              </h2>
+              <button
+                type="button"
+                aria-label="Close modal"
+                onClick={() => setAuthModalOpen(false)}
+                style={{
+                  background: "transparent",
+                  border: 0,
+                  color: "#5c1330",
+                  cursor: "pointer",
+                  padding: 4,
+                }}
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <form
+              onSubmit={handleAuthSubmit}
+              style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}
+            >
+              {authMode === "register" && (
+                <input
+                  type="text"
+                  required
+                  minLength={2}
+                  placeholder="Full name"
+                  value={authName}
+                  onChange={(e) => setAuthName(e.target.value)}
+                  style={{
+                    padding: "0.7rem 0.9rem",
+                    borderRadius: 10,
+                    border: "1.5px solid rgba(127,29,63,0.3)",
+                    background: "#fff",
+                  }}
+                />
+              )}
+              <input
+                type="email"
+                required
+                placeholder="Email address"
+                value={authEmail}
+                onChange={(e) => setAuthEmail(e.target.value)}
+                style={{
+                  padding: "0.7rem 0.9rem",
+                  borderRadius: 10,
+                  border: "1.5px solid rgba(127,29,63,0.3)",
+                  background: "#fff",
+                }}
+              />
+              <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
+                <input
+                  type={showAuthPassword ? "text" : "password"}
+                  required
+                  minLength={8}
+                  placeholder="Password (min 8 chars)"
+                  value={authPassword}
+                  onChange={(e) => setAuthPassword(e.target.value)}
+                  style={{
+                    width: "100%",
+                    padding: "0.7rem 2.5rem 0.7rem 0.9rem",
+                    borderRadius: 10,
+                    border: "1.5px solid rgba(127,29,63,0.3)",
+                    background: "#fff",
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowAuthPassword((v) => !v)}
+                  aria-label={showAuthPassword ? "Hide password" : "Show password"}
+                  style={{
+                    position: "absolute",
+                    right: 10,
+                    background: "transparent",
+                    border: 0,
+                    color: "#5c1330",
+                    cursor: "pointer",
+                  }}
+                >
+                  {showAuthPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+              {authError && (
+                <p style={{ color: "#7f1d3f", fontWeight: 700, fontSize: "0.92rem", margin: 0 }}>
+                  {authError}
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={authLoading}
+                style={{
+                  padding: "0.75rem 1.2rem",
+                  borderRadius: 999,
+                  border: 0,
+                  background: "#5c1330",
+                  color: "#fff9fa",
+                  fontWeight: 700,
+                  fontSize: "1rem",
+                  cursor: "pointer",
+                }}
+              >
+                {authLoading ? "Please wait..." : authMode === "login" ? "Sign In" : "Create Account"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthError(null);
+                  setAuthMode(authMode === "login" ? "register" : "login");
+                }}
+                style={{
+                  background: "transparent",
+                  border: 0,
+                  color: "#5c1330",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  textAlign: "left",
+                }}
+              >
+                {authMode === "login"
+                  ? "Need an account? Register"
+                  : "Already have an account? Sign in"}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </>
   );
 }

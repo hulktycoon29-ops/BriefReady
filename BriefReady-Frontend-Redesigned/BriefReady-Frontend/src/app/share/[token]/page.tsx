@@ -84,6 +84,7 @@ function SharedProjectContent() {
       setSubmittedNotice(
         `Thank you! Your answers were saved (Version ${updated.currentVersion}).`
       );
+      setTimeout(() => setSubmittedNotice(null), 5000);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not submit replies.");
     } finally {
@@ -126,18 +127,27 @@ function SharedProjectContent() {
 
               {submittedNotice && (
                 <div
+                  role="status"
+                  aria-live="polite"
                   style={{
-                    padding: "0.9rem 1rem",
-                    borderRadius: 12,
-                    background: "rgba(127,29,63,.1)",
-                    color: "#5c1330",
+                    position: "fixed",
+                    top: "5.25rem",
+                    right: "1.5rem",
+                    zIndex: 120,
+                    padding: "1rem 1.25rem",
+                    borderRadius: 14,
+                    background: "#5c1330",
+                    border: "2px solid #f6dce4",
+                    color: "#fff9fa",
                     fontWeight: 700,
+                    fontSize: "1.02rem",
+                    boxShadow: "0 16px 40px rgba(25, 11, 18, 0.35)",
                     display: "flex",
                     alignItems: "center",
-                    gap: 8,
+                    gap: 10,
                   }}
                 >
-                  <CheckCircle2 size={18} />
+                  <CheckCircle2 size={20} />
                   <span>{submittedNotice}</span>
                 </div>
               )}

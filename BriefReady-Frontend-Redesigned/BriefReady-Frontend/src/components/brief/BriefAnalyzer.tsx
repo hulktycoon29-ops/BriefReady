@@ -1,12 +1,13 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertCircle, CheckCircle2, Loader2, RotateCcw, Sparkles, Upload } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, LogIn, RotateCcw, Sparkles, Upload } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SAMPLE_REQUESTS } from "@/data/briefContent";
 import { analyzeProjectRequest } from "@/lib/briefApi";
-import { processUploadedInput } from "@/lib/workspaceApi";
+import { getCurrentUser, processUploadedInput } from "@/lib/workspaceApi";
 import type { SampleRequest } from "@/types/brief";
 import { SampleRequestList } from "./SampleRequestList";
 import styles from "./BriefAnalyzer.module.css";
@@ -25,7 +26,17 @@ export function BriefAnalyzer() {
   const [analysisReadyNotice, setAnalysisReadyNotice] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [detectedLangNotice, setDetectedLangNotice] = useState<string | null>(null);
+  const [isSignedIn, setIsSignedIn] = useState<boolean | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    const syncAuth = () => {
+      void getCurrentUser().then((u) => setIsSignedIn(Boolean(u)));
+    };
+    syncAuth();
+    window.addEventListener("briefready-auth-changed", syncAuth);
+    return () => window.removeEventListener("briefready-auth-changed", syncAuth);
+  }, []);
 
   const handleFileUpload = async (file: File | undefined) => {
     if (!file) return;
@@ -220,26 +231,35 @@ export function BriefAnalyzer() {
 
       <div className={styles.footer}>
         <span className={styles.footerNote}>
-          No account needed. Paste your text and inspect gaps in seconds.
+          {isSignedIn === false
+            ? "Sign in to analyze your project and save it to your account."
+            : "Paste your text or upload a file and inspect gaps in seconds."}
         </span>
-        <Button
-          variant="primary"
-          isLoading={isAnalyzing}
-          onClick={handleAnalyze}
-          className={styles.analyzeBtn}
-        >
-          {isAnalyzing ? (
-            <>
-              <Loader2 size={17} className={styles.spinner} aria-hidden="true" />
-              <span>Analyzing Request...</span>
-            </>
-          ) : (
-            <>
-              <Sparkles size={17} aria-hidden="true" />
-              <span>Analyze Request</span>
-            </>
-          )}
-        </Button>
+        {isSignedIn === false ? (
+          <Link href="/projects" className={styles.analyzeBtn} style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "#5c1330", color: "#fff9fa", borderRadius: 999, fontWeight: 700 }}>
+            <LogIn size={18} aria-hidden="true" />
+            <span>Sign In to Analyze</span>
+          </Link>
+        ) : (
+          <Button
+            variant="primary"
+            isLoading={isAnalyzing}
+            onClick={handleAnalyze}
+            className={styles.analyzeBtn}
+          >
+            {isAnalyzing ? (
+              <>
+                <Loader2 size={17} className={styles.spinner} aria-hidden="true" />
+                <span>Analyzing Request...</span>
+              </>
+            ) : (
+              <>
+                <Sparkles size={17} aria-hidden="true" />
+                <span>Analyze Request</span>
+              </>
+            )}
+          </Button>
+        )}
       </div>
     </section>
   );
